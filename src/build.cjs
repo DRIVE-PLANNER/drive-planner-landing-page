@@ -25,11 +25,11 @@ const initialTier = tiers.find(tier => initialCount <= tier.max);
 const documentation = modules.find(item => item.id === 'documentation');
 const documentationFaq = [
   ['Ile kosztuje elektroniczna karta kursanta i książka ewidencji?',
-    'Obecnie moduł elektronicznej dokumentacji udostępniamy bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie to opcjonalny dodatek w cenie +'+documentation.targetPercent+'% abonamentu podstawowego.'],
+    'Obecnie moduł elektronicznej dokumentacji udostępniamy bez dodatkowych opłat. Docelowo będzie to opcjonalny dodatek w cenie +'+documentation.targetPercent+'% abonamentu podstawowego.'],
   ['Czy muszę wykupić moduł elektronicznej dokumentacji?',
     'Nie. Moduł jest opcjonalny. Możesz korzystać z pozostałych funkcjonalności Drive Planner bez jego wykupywania.'],
-  ['Czy otwarte testy dokumentacji trwają 30 dni?',
-    '30 dni to bezpłatny okres próbny całej aplikacji. Jeśli po tym czasie wybierzesz abonament, nadal możesz korzystać z dokumentacji bez dopłaty, dopóki trwają otwarte testy modułu.']
+  ['Czy darmowy dostęp do dokumentacji kończy się po 30 dniach?',
+    'Nie. 30 dni to bezpłatny okres próbny całej aplikacji. Jeśli po tym czasie wybierzesz abonament, na ten moment nadal korzystasz z dokumentacji bez dodatkowych opłat.']
 ];
 function renderFaq(items) {
   return items.map(([q,a]) => '<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
