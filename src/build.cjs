@@ -96,29 +96,67 @@ function optimize(html) {
   });
 }
 
+function applicationSchema(url, publisher) {
+  const price = minPrice.toFixed(2);
+  return {
+    '@type':'SoftwareApplication', '@id':url+'#aplikacja', name:'Drive Planner', url, publisher,
+    applicationCategory:'BusinessApplication',
+    applicationSubCategory:'Oprogramowanie do zarządzania szkołą jazdy (OSK)',
+    operatingSystem:'Web, Android, iOS, Windows, macOS',
+    browserRequirements:'Przeglądarka internetowa z JavaScript',
+    inLanguage:['pl','uk','en'],
+    description:'Program do zarządzania szkołą jazdy (OSK). Automatyczny i ręczny grafik jazd, rezerwacje online dla kursantów, zarządzanie flotą, kontrola wpłat oraz Elektroniczna Karta Przeprowadzonych Zajęć (EKK) i książka ewidencji osób szkolonych.',
+    featureList:[
+      'Automatyczny generator grafiku jazd w ok. 10 sekund',
+      'Rezerwacje i odwoływanie jazd online przez kursantów',
+      'Elektroniczna Karta Przeprowadzonych Zajęć (EKK) z obsługą profilu zaufanego ePUAP i podpisu kwalifikowanego oraz eksportem do PDF i XML',
+      'Elektroniczna książka ewidencji osób szkolonych z eksportem do PDF',
+      'Zarządzanie flotą pojazdów i przypomnienia o badaniach technicznych oraz polisach',
+      'Kontrola wpłat, rat i progów płatności',
+      'Aplikacja mobilna PWA dla instruktorów i kursantów w 3 językach: polskim, ukraińskim i angielskim'
+    ],
+    offers:{
+      '@type':'Offer', url:domain+'/cennik/', name:'Abonament miesięczny dla szkoły z jednym aktywnym instruktorem',
+      price, priceCurrency:'PLN',
+      priceSpecification:{
+        '@type':'UnitPriceSpecification', price, priceCurrency:'PLN', valueAddedTaxIncluded:false,
+        unitCode:'MON', unitText:'miesiąc (za 1 aktywnego instruktora, 30 dni darmowego okresu próbnego)'
+      }
+    }
+  };
+}
+
+function jsonLd(data) {
+  const json = JSON.stringify({'@context':'https://schema.org', ...data}).replaceAll('<', '\\u003c');
+  return '<script type="application/ld+json">'+json+'</script>';
+}
+
 // Metadane w HTML, niezależne od JS. Podgląd pozostaje noindex.
 function metadata(html,route) {
   const url=domain+route;
   const title=html.match(/<title>(.*?)<\/title>/)[1];
   const description=html.match(/name="description" content="([^"]+)"/)[1];
-  const plain = s=>s.replace(/<button.*?<\/button>/g,'').replace(/<[^>]+>/g,'').trim();
-  const questions=[...html.slice(html.indexOf('id="FAQ"')).matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)]
+  const plain = s=>s.replace(/<[^>]+>/g,'').trim();
+  const faqHtml = html.match(/<section [^>]*id="FAQ"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+  const questions=[...faqHtml.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)]
     .map(([,q,a])=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}));
+  if (questions.length !== (faqHtml.match(/<details\b/g) || []).length) throw Error('FAQ '+route);
   const org={'@type':'Organization','@id':domain+'/#organizacja',name:'Drive Planner',url:domain+'/',logo:domain+'/assets/logo.webp'};
   org.sameAs = [...html.matchAll(/href="(https:\/\/www\.(?:instagram|facebook)\.com\/[^"]+)"/g)].map(m=>m[1]);
   const publisher={'@id':org['@id']};
   const site={'@type':'WebSite','@id':domain+'/#witryna',name:'Drive Planner',url:domain+'/',inLanguage:'pl',publisher};
   const graph=[org,site,{'@type':'WebPage','@id':url,url,name:title,description,inLanguage:'pl',publisher,isPartOf:{'@id':site['@id']}}];
-  if (route==='/') graph.push({
-    '@type':['SoftwareApplication','WebApplication'],'@id':domain+'/#aplikacja',name:'Drive Planner',
-    applicationCategory:'BusinessApplication',operatingSystem:'Web',browserRequirements:'Przeglądarka internetowa z JavaScript',
-    inLanguage:['pl','en','uk'],url,description,publisher,featureList:groups.flatMap(([, ,cards])=>cards.map(([,name])=>name)),
-    offers:{'@type':'Offer',url:domain+'/cennik/',name:'Abonament miesięczny dla szkoły z jednym aktywnym instruktorem',
-      description:'Cena netto za miesiąc. Bezpłatny okres testowy trwa 30 dni.',price:minPrice,priceCurrency:'PLN',
-      priceSpecification:{'@type':'UnitPriceSpecification',price:minPrice,priceCurrency:'PLN',valueAddedTaxIncluded:false,unitCode:'MON'}}
-  });
-  else graph.push({'@type':'BreadcrumbList',itemListElement:[['Drive Planner',domain+'/'],[title.split(' | ')[0],url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
-  if(questions.length) graph.push({'@type':'FAQPage',mainEntity:questions});
+  const faq = {'@type':'FAQPage', mainEntity:questions};
+  const blocks = [{'@graph':graph}];
+  if (route==='/') {
+    org.description = 'Drive Planner to system dla Ośrodków Szkolenia Kierowców (OSK) do planowania jazd, obsługi kursantów, floty, wpłat i dokumentacji szkolenia.';
+    org.logo = domain+'/wp-content/uploads/2026/06/cropped-cropped-Gemini_Generated_Image_rvf5wurvf5wurvf5-%E2%80%93-ze-zmianami-300x298.png';
+    graph.push(applicationSchema(url, publisher));
+    blocks.push(faq);
+  } else {
+    graph.push({'@type':'BreadcrumbList',itemListElement:[['Drive Planner',domain+'/'],[title.split(' | ')[0],url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
+    if (questions.length) graph.push(faq);
+  }
   return html.replace('</head>',`  <link rel="canonical" href="${url}">
   <meta property="og:site_name" content="Drive Planner">
   <meta property="og:url" content="${url}">
@@ -128,11 +166,8 @@ function metadata(html,route) {
   <meta property="og:image:alt" content="Drive Planner na komputerze, tablecie i telefonie">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
-  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
+  ${blocks.map(jsonLd).join('\n  ')}
 </head>`);
-}
-function questionsInHtml(html) {
-  return html.includes('id="FAQ"') ? (html.split('id="FAQ"')[1].match(/<details>/g)||[]).length : 0;
 }
 // Adresy zasobów i linki wewnętrzne działają w domenie głównej i w podkatalogu Pages.
 function forPages(html, route) {
@@ -157,7 +192,6 @@ for (const [route, html] of Object.entries(pages)) {
   const dir = path.join(output, route);
   fs.mkdirSync(dir,{recursive:true});
   const result = forPages(metadata(optimize(html),route), route);
-  if (questionsInHtml(result) !== (JSON.parse(result.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'].find(node => node['@type']==='FAQPage')?.mainEntity.length || 0)) throw Error('FAQ '+route);
   fs.writeFileSync(path.join(dir,'index.html'),result);
 }
 fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(pages).map(route=>'  <url><loc>'+domain+route+'</loc></url>').join('\n')+'\n</urlset>\n');

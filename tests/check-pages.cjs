@@ -38,9 +38,28 @@ for (const [file, html] of pages) {
   for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
     for (const candidate of set.split(',')) checkLink(file, candidate.trim().split(/\s+/)[0]);
   }
-  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-  const faq = graph.find(node => node['@type'] === 'FAQPage')?.mainEntity || [];
-  const plain = text => text.replace(/<button.*?<\/button>/g, '').replace(/<[^>]+>/g, '').trim();
+  const head = html.split('</head>')[0];
+  const blocks = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  const home = file === 'index.html';
+  assert.equal(blocks.length, home ? 2 : 1, file);
+  for (const block of blocks) assert.equal(block['@context'], 'https://schema.org');
+  const graph = blocks[0]['@graph'];
+  const nestedFaq = graph.find(node => node['@type'] === 'FAQPage');
+  if (home) {
+    assert.equal(nestedFaq, undefined, 'Powtórzony FAQPage');
+    assert.equal(blocks[1]['@type'], 'FAQPage');
+    const app = graph.find(node => node['@type'] === 'SoftwareApplication');
+    assert.deepEqual(app.inLanguage, ['pl','uk','en']);
+    assert.equal(app.featureList.length, 7);
+    const offer = app.offers;
+    const minPrice = read('cennik/index.html').match(/data-net="(\d+)"/)[1];
+    assert.equal(offer.price, Number(minPrice).toFixed(2));
+    assert.equal(offer.priceSpecification.price, offer.price);
+    assert.equal(offer.priceSpecification.valueAddedTaxIncluded, false);
+  }
+  const faq = (home ? blocks[1] : nestedFaq)?.mainEntity || [];
+  const plain = text => text.replace(/<[^>]+>/g, '').trim();
   const questions = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
   if (file !== 'cennik/index.html') assert(questions.length, 'Brak FAQ: ' + file);
   assert.deepEqual(faq.map(q => [q.name, q.acceptedAnswer.text]),
