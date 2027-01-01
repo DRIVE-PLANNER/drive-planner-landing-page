@@ -61,7 +61,12 @@ for (const [file, html] of pages) {
   const faq = (home ? blocks[1] : nestedFaq)?.mainEntity || [];
   const plain = text => text.replace(/<[^>]+>/g, '').trim();
   const questions = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
-  if (file !== 'cennik/index.html') assert(questions.length, 'Brak FAQ: ' + file);
+  assert(questions.length, 'Brak FAQ: ' + file);
+  if (['index.html','cennik/index.html','funkcje/elektroniczna-karta-kursanta-i-dokumentacja/index.html',
+    'funkcje/elektroniczna-ksiazka-ewidencji-osk/index.html'].includes(file)) {
+    assert(faq.some(q => q.name.startsWith('Ile kosztuje elektroniczna karta') && q.acceptedAnswer.text.includes('+50%')), file);
+    assert(faq.some(q => q.name.startsWith('Czy muszę wykupić moduł')), file);
+  }
   assert.deepEqual(faq.map(q => [q.name, q.acceptedAnswer.text]),
     questions.map(([, q, a]) => [plain(q), plain(a)]), 'FAQ i JSON-LD: ' + file);
 }

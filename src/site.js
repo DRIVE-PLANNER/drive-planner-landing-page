@@ -116,9 +116,8 @@
     get('.rates').open = widePricing.matches;
     widePricing.addEventListener('change', event => { get('.rates').open = event.matches; });
 
-    const currency = new Intl.NumberFormat('pl-PL', {style:'currency', currency:'PLN', useGrouping:'always'});
-    const money = grosze => currency.format(grosze / 100);
-    const vatPercent = 23;
+    const options = [...document.querySelectorAll('.module-option input')];
+    const comparison = get('#comparison');
     const quantity = get('#quantity');
     const price = get('#price');
     let previousCount, previousTier;
@@ -160,7 +159,8 @@
         {transform: 'none', opacity: 1}
       ];
       animatePart(price, rise, entering ? 720 : 360, entering ? 140 : 0);
-      const details = price.classList.contains('individual') ? [get('#custom')] : get('#bill').children;
+      const details = price.classList.contains('individual') ? [get('#custom')]
+        : comparison.hidden ? get('#bill').children : comparison.children;
       Array.from(details).forEach((line, i) => {
         animatePart(line, rise, entering ? 560 : 300, entering ? 230 + i * 75 : 45 + i * 25);
       });
@@ -177,7 +177,7 @@
       pricingObserver.observe(quantity);
       pricingObserver.observe(price);
     }
-    function calculate() {
+    function calculate(optionsChanged = false) {
       const n = count.valueAsNumber;
       const tier = pricing.findIndex(([limit]) => n <= limit);
       const rate = pricing[tier][2];
@@ -190,34 +190,35 @@
       const direction = Math.sign(n - previousCount);
       previousCount = n;
       if (direction) animateCount(direction);
-      if (tier === previousTier) return;
+      if (!optionsChanged && tier === previousTier) return;
+      const selected = drivePlannerPricing.modules.filter(item =>
+        options.some(input => input.checked && input.value === item.id));
       const custom = rate === null;
       get('#price span').hidden = custom;
       get('#gross').hidden = custom;
-      get('#bill').hidden = custom;
+      get('#bill').hidden = custom || selected.length > 0;
+      comparison.hidden = custom || !selected.length;
       get('#custom').hidden = !custom;
       price.classList.toggle('individual', custom);
       if (custom) {
         get('#net').textContent = 'Wycena indywidualna';
+        comparison.replaceChildren();
         for (const id of ['gross','band','vat','yearNet','yearGross']) get('#' + id).textContent = '';
       } else {
-        const net = rate * 100;
-        const vat = Math.round(net * vatPercent / 100);
-        get('#net').textContent = money(net);
-        get('#gross').textContent = money(net + vat) + ' brutto / mies.';
+        const result = drivePlannerPricing.quote(rate, selected);
+        for (const id of ['net','gross','vat','yearNet','yearGross']) get('#' + id).textContent = result[id];
         get('#band').textContent = pricing[tier][1] + (n === 1 ? ' instruktor' : ' instruktorów');
-        get('#vat').textContent = money(vat);
-        get('#yearNet').textContent = money(net * 12);
-        get('#yearGross').textContent = money((net + vat) * 12);
+        comparison.innerHTML = result.comparison;
       }
       rows.forEach((row, i) => row.classList.toggle('selected', i === tier));
       choices[tier].checked = true;
-      if (direction) animatePrice(direction);
+      if (direction || optionsChanged) animatePrice(direction || 1);
       previousTier = tier;
     }
     get('#less').addEventListener('click', () => { count.stepDown(); calculate(); });
     get('#more').addEventListener('click', () => { count.stepUp(); calculate(); });
-    count.addEventListener('input', calculate);
+    count.addEventListener('input', () => calculate());
+    options.forEach(input => input.addEventListener('change', () => calculate(true)));
     calculate();
   }
   function initReviews() {

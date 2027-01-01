@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../form.css">
   <noscript><style>[data-start],.feature-toggle,.toggle,.picker,.gallery figcaption,.review-controls,.calc .result,.choose>:not(.rates),.explore,.inline-link[data-shot]{display:none!important}.bar nav,.bar,.quotes{display:flex;flex-wrap:wrap;position:static}.mast{position:static}.bar{padding-block:1rem}.calc,.gallery-body{grid-template-columns:1fr}.stories .quotes blockquote{flex-grow:1}.review-window{overflow:visible}</style></noscript>
+  <script defer src="../pricing.js"></script>
   <script defer src="../site.js"></script>
   <script defer src="../form.js"></script>
   <link rel="canonical" href="https://start.drive-planner.pl/cennik/">
@@ -22,7 +23,7 @@
   <meta property="og:image:alt" content="Drive Planner na komputerze, tablecie i telefonie">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://start.drive-planner.pl/#organizacja","name":"Drive Planner","url":"https://start.drive-planner.pl/","logo":"https://start.drive-planner.pl/assets/logo.webp","sameAs":["https://www.facebook.com/DrivePlannerPL","https://www.instagram.com/driveplanner.pl/"]},{"@type":"WebSite","@id":"https://start.drive-planner.pl/#witryna","name":"Drive Planner","url":"https://start.drive-planner.pl/","inLanguage":"pl","publisher":{"@id":"https://start.drive-planner.pl/#organizacja"}},{"@type":"WebPage","@id":"https://start.drive-planner.pl/cennik/","url":"https://start.drive-planner.pl/cennik/","name":"Cennik programu dla OSK | Drive Planner","description":"Oblicz miesięczny abonament Drive Planner dla swojej szkoły jazdy. Sprawdź progi cenowe i zamów 30 dni bezpłatnych testów.","inLanguage":"pl","publisher":{"@id":"https://start.drive-planner.pl/#organizacja"},"isPartOf":{"@id":"https://start.drive-planner.pl/#witryna"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Drive Planner","item":"https://start.drive-planner.pl/"},{"@type":"ListItem","position":2,"name":"Cennik programu dla OSK","item":"https://start.drive-planner.pl/cennik/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://start.drive-planner.pl/#organizacja","name":"Drive Planner","url":"https://start.drive-planner.pl/","logo":"https://start.drive-planner.pl/assets/logo.webp","sameAs":["https://www.facebook.com/DrivePlannerPL","https://www.instagram.com/driveplanner.pl/"]},{"@type":"WebSite","@id":"https://start.drive-planner.pl/#witryna","name":"Drive Planner","url":"https://start.drive-planner.pl/","inLanguage":"pl","publisher":{"@id":"https://start.drive-planner.pl/#organizacja"}},{"@type":"WebPage","@id":"https://start.drive-planner.pl/cennik/","url":"https://start.drive-planner.pl/cennik/","name":"Cennik programu dla OSK | Drive Planner","description":"Oblicz miesięczny abonament Drive Planner dla swojej szkoły jazdy. Sprawdź progi cenowe i zamów 30 dni bezpłatnych testów.","inLanguage":"pl","publisher":{"@id":"https://start.drive-planner.pl/#organizacja"},"isPartOf":{"@id":"https://start.drive-planner.pl/#witryna"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Drive Planner","item":"https://start.drive-planner.pl/"},{"@type":"ListItem","position":2,"name":"Cennik programu dla OSK","item":"https://start.drive-planner.pl/cennik/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ile kosztuje elektroniczna karta kursanta i książka ewidencji?","acceptedAnswer":{"@type":"Answer","text":"Obecnie moduł elektronicznej dokumentacji udostępniamy bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie to opcjonalny dodatek w cenie +50% abonamentu podstawowego."}},{"@type":"Question","name":"Czy muszę wykupić moduł elektronicznej dokumentacji?","acceptedAnswer":{"@type":"Answer","text":"Nie. Moduł jest opcjonalny. Możesz korzystać z pozostałych funkcjonalności Drive Planner bez jego wykupywania."}},{"@type":"Question","name":"Czy otwarte testy dokumentacji trwają 30 dni?","acceptedAnswer":{"@type":"Answer","text":"30 dni to bezpłatny okres próbny całej aplikacji. Jeśli po tym czasie wybierzesz abonament, nadal możesz korzystać z dokumentacji bez dopłaty, dopóki trwają otwarte testy modułu."}}]}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -61,27 +62,47 @@
               <tr data-max="15"><td>15+</td><td>Indywidualnie</td></tr>
             </tbody></table>
           </details>
+          <div class="module-options">
+            <h2>Dodatkowe moduły</h2>
+            <label class="module-option">
+              <span>Elektroniczna karta kursanta i książka ewidencji</span>
+              <input type="checkbox" role="switch" value="documentation" aria-controls="price comparison" aria-describedby="documentation-terms">
+            </label>
+            <p id="documentation-terms">Obecnie bez dodatkowych opłat.<br>Docelowo +50% abonamentu podstawowego.</p>
+          </div>
         </div>
         <div class="result">
-          <p class="over">Twój abonament</p>
+          <p class="over">Aktualna cena abonamentu</p>
           <div aria-live="polite" aria-atomic="true" id="price">
-            <p><b id="net"></b> <span>netto / mies.</span></p>
-            <p id="gross"></p>
+            <p><b id="net">200,00 zł</b> <span>netto / mies.</span></p>
+            <p id="gross">246,00 zł brutto / mies.</p>
           </div>
           <dl id="bill">
-            <div><dt>Próg cenowy</dt><dd id="band"></dd></div>
-            <div><dt>VAT (23%) / mies.</dt><dd id="vat"></dd></div>
-            <div><dt>12 miesięcy netto</dt><dd id="yearNet"></dd></div>
-            <div><dt>12 miesięcy brutto</dt><dd id="yearGross"></dd></div>
+            <div><dt>Próg cenowy</dt><dd id="band">2-6 instruktorów</dd></div>
+            <div><dt>VAT (23%) / mies.</dt><dd id="vat">46,00 zł</dd></div>
+            <div><dt>12 miesięcy netto</dt><dd id="yearNet">2 400,00 zł</dd></div>
+            <div><dt>12 miesięcy brutto</dt><dd id="yearGross">2 952,00 zł</dd></div>
           </dl>
+          <div id="comparison" aria-live="polite" hidden></div>
           <p id="custom" hidden>Umów bezpłatną prezentację. Omówimy potrzeby Twojej szkoły i przygotujemy indywidualną ofertę.</p>
           <button class="app-btn app-btn-primary" data-start="trial">Testuj za darmo przez 30 dni</button>
           <button class="text-btn" data-start="demo">Umów prezentację <span aria-hidden="true">→</span></button>
         </div>
+        <noscript>
+          <article class="static-prices">
+            <h2>Koszt dla 5 instruktorów z modułem dokumentacji</h2>
+            <table aria-label="Koszty miesięczne"><thead><tr><th scope="col">Miesięcznie</th><th scope="col">Netto</th><th scope="col">Brutto</th></tr></thead><tbody><tr><th scope="row">Abonament podstawowy</th><td>200,00 zł</td><td>246,00 zł</td></tr><tr><th scope="row">Dokumentacja teraz</th><td>0,00 zł</td><td>0,00 zł</td></tr><tr class="current-total"><th scope="row">Razem teraz</th><td>200,00 zł</td><td>246,00 zł</td></tr><tr><th scope="row">Dokumentacja docelowo</th><td>100,00 zł</td><td>123,00 zł</td></tr><tr class="target-total"><th scope="row">Razem docelowo</th><td>300,00 zł</td><td>369,00 zł</td></tr></tbody></table><table aria-label="Koszty roczne"><thead><tr><th scope="col">Rocznie</th><th scope="col">Netto</th><th scope="col">Brutto</th></tr></thead><tbody><tr><th scope="row">Abonament podstawowy</th><td>2 400,00 zł</td><td>2 952,00 zł</td></tr><tr><th scope="row">Dokumentacja teraz</th><td>0,00 zł</td><td>0,00 zł</td></tr><tr class="current-total"><th scope="row">Razem teraz</th><td>2 400,00 zł</td><td>2 952,00 zł</td></tr><tr><th scope="row">Dokumentacja docelowo</th><td>1 200,00 zł</td><td>1 476,00 zł</td></tr><tr class="target-total"><th scope="row">Razem docelowo</th><td>3 600,00 zł</td><td>4 428,00 zł</td></tr></tbody></table>
+          </article>
+        </noscript>
       </div>
-      <p class="price-note">Chcesz prowadzić kartę zajęć i książkę ewidencji? Podczas prezentacji omówimy dostęp do dokumentacji w okresie testowym i po jego zakończeniu.</p>
+      <p class="price-note">Moduł elektronicznej dokumentacji, obejmujący elektroniczną kartę kursanta i książkę ewidencji, jest obecnie dostępny bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie opcjonalnym rozszerzeniem w cenie +50% abonamentu podstawowego, od 50 zł netto miesięcznie.</p>
+      <p class="trial-note">Przez 30 dni testujesz bezpłatnie całą aplikację. Jeśli wybierzesz abonament, za dokumentację nadal nie dopłacasz, dopóki trwają otwarte testy modułu.</p>
     </section>
   </div>
+  <section class="wrap faq pricing-faq" id="FAQ">
+    <div class="heading"><h2>Pytania o koszty dokumentacji</h2></div>
+    <details><summary>Ile kosztuje elektroniczna karta kursanta i książka ewidencji?</summary><p>Obecnie moduł elektronicznej dokumentacji udostępniamy bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie to opcjonalny dodatek w cenie +50% abonamentu podstawowego.</p></details><details><summary>Czy muszę wykupić moduł elektronicznej dokumentacji?</summary><p>Nie. Moduł jest opcjonalny. Możesz korzystać z pozostałych funkcjonalności Drive Planner bez jego wykupywania.</p></details><details><summary>Czy otwarte testy dokumentacji trwają 30 dni?</summary><p>30 dni to bezpłatny okres próbny całej aplikacji. Jeśli po tym czasie wybierzesz abonament, nadal możesz korzystać z dokumentacji bez dopłaty, dopóki trwają otwarte testy modułu.</p></details>
+  </section>
 <section class="wrap block start" id="START">
     <div class="heading"><h2>Jak zacząć z Drive Planner?</h2><p>Korzystasz już z innego systemu lub arkusza? <strong>Pomożemy Ci we wdrożeniu</strong> i możemy przygotować import danych dopasowany do potrzeb Twojej szkoły.</p></div>
     <ol class="steps">

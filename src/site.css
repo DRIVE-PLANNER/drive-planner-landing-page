@@ -207,6 +207,44 @@ td+td,th+th {text-align:right}
 #bill,#custom {margin:20px 0;padding-block:14px;border-block:1px solid var(--line);font-size:15px;color:var(--body)}
 #bill div {gap:12px;padding:4px 0}
 #bill dd {margin:0;font-weight:700;color:var(--ink);text-align:right}
+.module-options {border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.module-options h2,.static-prices h2 {font-size:18px;letter-spacing:-.02em}
+.calc .module-option {display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;margin-top:12px;font-size:16px;line-height:1.35;letter-spacing:normal}
+.module-option input {appearance:none;flex:none;width:46px;height:26px;margin:0;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--color-background);cursor:pointer}
+.module-option input::before {content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--white);box-shadow:0 1px 4px rgba(var(--color-dark-rgb),.24)}
+.module-option input:checked {background:var(--accent-text)}
+.module-option input:checked::before {transform:translateX(20px)}
+@media(prefers-reduced-motion:no-preference) {
+  .module-option input,.module-option input::before {transition:background .2s,transform .2s}
+}
+@media(forced-colors:active) {.module-option input {appearance:auto}}
+.module-options p {color:var(--body);font-size:14px;margin-top:7px}
+#comparison,.static-prices {margin-block:12px 18px;font-size:14px}
+:is(#comparison,.static-prices) table {border-collapse:separate;border-spacing:0;font-size:inherit;color:var(--body)}
+:is(#comparison,.static-prices) :is(td,th) {padding:4px 6px;line-height:1.35}
+:is(#comparison,.static-prices) th {color:var(--ink)}
+:is(#comparison,.static-prices) tbody th {font-weight:inherit}
+:is(#comparison,.static-prices) td {text-align:right;white-space:nowrap}
+:is(#comparison,.static-prices) thead th {border-bottom:1px solid var(--line);padding-bottom:6px}
+.current-total {background:var(--color-background);color:var(--ink);font-weight:700}
+.current-total th {border-radius:6px 0 0 6px}
+.current-total td:last-child {border-radius:0 6px 6px 0}
+:is(#comparison,.static-prices) .current-total + tr > * {padding-top:8px}
+.target-total {font-weight:600}
+.trial-note {max-width:740px;font-size:15px;text-align:center;margin:10px auto 0}
+.pricing-faq {padding-block:var(--section)}
+@media(max-width:480px) {
+  #comparison,.static-prices {font-size:13px}
+  :is(#comparison,.static-prices) :is(td,th) {padding:5px 3px}
+  .calc .module-option {font-size:15px}
+  .price-page .calc>div {padding:16px}
+  .price-page :is(.price-note,.trial-note) {text-align:left}
+}
+@media(max-width:365px) {
+  #comparison,.static-prices {font-size:12px}
+  :is(#comparison,.static-prices) :is(td,th) {padding-inline:2px}
+  :is(#comparison,.static-prices) td+td {padding-left:9px}
+}
 .result .app-btn {width:100%}
 .result .text-btn {margin:12px auto 0;font-size:15px}
 @media (min-width:861px) and (max-height:780px) {

@@ -15,7 +15,50 @@ const features = '<div class="filters" role="group" aria-label="Obszar pracy szk
     const action = to.startsWith('@') ? '<button data-shot="'+to.slice(1)+'">'+label+'</button>' : link(byKey(to),label);
     return '<article data-group="'+key+'"><img loading="lazy" src="assets/'+icon+'.webp" alt=""><h3>'+name+'</h3><p>'+copy+'</p>'+action+'</article>';
   }).join('\n')).join('\n')+'</div>';
-const home = read('home.html').replaceAll('{{topics}}', links).replace('{{features}}', features);
+const {modules, quote, surcharge} = require('./pricing.js');
+const prices = read('cennik.html');
+const tiers = [...prices.matchAll(/<tr data-max="(\d+)"(?: data-net="(\d+)")?><td>([^<]+)<\/td>/g)]
+  .map(([,max,net,label]) => ({max:Number(max), rate:net ? Number(net) : null, label}));
+const minPrice = tiers[0].rate;
+const initialCount = Number(prices.match(/value="(\d+)" id="count"/)[1]);
+const initialTier = tiers.find(tier => initialCount <= tier.max);
+const documentation = modules.find(item => item.id === 'documentation');
+const documentationFaq = [
+  ['Ile kosztuje elektroniczna karta kursanta i książka ewidencji?',
+    'Obecnie moduł elektronicznej dokumentacji udostępniamy bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie to opcjonalny dodatek w cenie +'+documentation.targetPercent+'% abonamentu podstawowego.'],
+  ['Czy muszę wykupić moduł elektronicznej dokumentacji?',
+    'Nie. Moduł jest opcjonalny. Możesz korzystać z pozostałych funkcjonalności Drive Planner bez jego wykupywania.'],
+  ['Czy otwarte testy dokumentacji trwają 30 dni?',
+    '30 dni to bezpłatny okres próbny całej aplikacji. Jeśli po tym czasie wybierzesz abonament, nadal możesz korzystać z dokumentacji bez dopłaty, dopóki trwają otwarte testy modułu.']
+];
+function renderFaq(items) {
+  return items.map(([q,a]) => '<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
+}
+const moduleOptions = modules.map(item => `
+            <label class="module-option">
+              <span>${item.title}</span>
+              <input type="checkbox" role="switch" value="${item.id}" aria-controls="price comparison" aria-describedby="${item.id}-terms">
+            </label>
+            <p id="${item.id}-terms">${item.currentPercent ? 'Obecnie +'+item.currentPercent+'% abonamentu podstawowego.' : 'Obecnie bez dodatkowych opłat.'}<br>Docelowo +${item.targetPercent}% abonamentu podstawowego.</p>`).join('');
+const defaultPrices = {
+  ...quote(initialTier.rate),
+  initialCount,
+  band:initialTier.label + (initialTier.max === 1 ? ' instruktor' : ' instruktorów'),
+  moduleOptions,
+  documentationFaq:renderFaq(documentationFaq),
+  targetPercent:documentation.targetPercent,
+  minimumExtra:surcharge(minPrice * 100, documentation.targetPercent) / 100,
+  example:quote(initialTier.rate, [documentation]).comparison
+};
+const pricePage = prices.replace(/{{(\w+)}}/g, (_, key) => {
+  if (!(key in defaultPrices)) throw Error('Nieznane pole cennika: '+key);
+  return defaultPrices[key];
+});
+
+const home = read('home.html')
+  .replace('{{documentationFaq}}', defaultPrices.documentationFaq)
+  .replaceAll('{{topics}}', links)
+  .replace('{{features}}', features);
 const header = home.slice(0,home.indexOf('<main')).replaceAll('href="#','href="/#').replace('/#tresc','#tresc');
 const footer = home.slice(home.indexOf('<footer>')).replaceAll('href="#','href="/#');
 const contact = home.match(/<section [^>]+id="KONTAKT".*?<\/section>/)[0];
@@ -23,15 +66,16 @@ const start = home.slice(home.indexOf('<section class="wrap block start"'),home.
 const pages = {'/':home};
 
 function page(route, title, description, body) {
-  pages[route] = header.replace(/<title>.*?<\/title>/, '<title>'+title+' | Drive Planner</title>')
+  const pageHeader = route === '/cennik/'
+    ? header.replace('<script defer src="site.js">', '<script defer src="pricing.js"></script>\n  <script defer src="site.js">')
+    : header;
+  pages[route] = pageHeader.replace(/<title>.*?<\/title>/, '<title>'+title+' | Drive Planner</title>')
     .replace(/<meta name="description".*?>/, '<meta name="description" content="'+description+'">')
     + '<main id="tresc">' + body + contact + '</main>' + footer;
 }
-const prices = read('cennik.html');
-const minPrice = Number(prices.match(/data-max="1" data-net="(\d+)"/)[1]);
 if (!home.includes('potem od '+minPrice+' zł netto miesięcznie') || !home.includes('Od '+minPrice+' zł netto miesięcznie')) throw Error('Sprawdź cenę w hero i FAQ');
 page('/cennik/', 'Cennik programu dla OSK', 'Oblicz miesięczny abonament Drive Planner dla swojej szkoły jazdy. Sprawdź progi cenowe i zamów 30 dni bezpłatnych testów.',
-  prices + start);
+  pricePage + start);
 
 function figure(id,caption,lazy=false) {
   const shot = (key,alt) => '<button data-shot="'+key+'" aria-label="Powiększ widok - '+alt+'"><img '+(lazy?'loading="lazy" ':'')+'src="assets/'+key+'.webp" alt="'+alt+'"></button>';
@@ -41,6 +85,7 @@ function figure(id,caption,lazy=false) {
 }
 for (const t of topics) {
   const [detail,title,body,caption] = t.example;
+  const faq = ['ekk','registry'].includes(t.key) ? [...t.faq, ...documentationFaq] : t.faq;
   page('/funkcje/'+t.slug+'/',t.seo||t.title,t.description,`
     <div class="topic-top">
       <section class="wrap split block topic">
@@ -66,7 +111,7 @@ for (const t of topics) {
     </section></div>
     <section class="wrap block faq" id="FAQ">
       <div class="heading"><h2>Pytania szkół jazdy</h2></div>
-      ${t.faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}
+      ${renderFaq(faq)}
       <div class="related">${t.related.map(key=>link(byKey(key),byKey(key).name+' →')).join('')}</div>
     </section>`);
 }
@@ -174,14 +219,14 @@ function forPages(html, route) {
   const prefix = '../'.repeat(route.split('/').filter(Boolean).length) || './';
   return html
     .replace(/\b(href|src)="\/(?!\/)/g, (_, attr) => attr + '="' + prefix)
-    .replace(/\b(href|src)="(?=assets\/|(?:form|site)\.(?:css|js)")/g, (_, attr) => attr + '="' + prefix)
+    .replace(/\b(href|src)="(?=assets\/|(?:form|site|pricing)\.(?:css|js)")/g, (_, attr) => attr + '="' + prefix)
     .replace(/(srcset="|, )assets\//g, (_, before) => before + prefix + 'assets/');
 }
 
 fs.mkdirSync(path.join(output, 'assets'), {recursive:true});
 fs.mkdirSync(local, {recursive:true});
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
-for (const file of ['site.js', 'site.css', 'form.js', 'form.css']) {
+for (const file of ['pricing.js', 'site.js', 'site.css', 'form.js', 'form.css']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
 }
 for (const key of dimensions.keys()) {
@@ -205,7 +250,7 @@ const css = read('site.css') + '\n' + read('form.css');
 let markup = (home.slice(0,home.indexOf('<link rel="stylesheet"'))+'<style>'+css+'</style></head><body id="top">'+parts.join('\n'))
   .replace('object-src', "script-src 'unsafe-inline'; object-src")
   .replaceAll('href="/','href="?page=/');
-const js = read('site.js')+'\n'+read('form.js');
+const js = read('pricing.js')+'\n'+read('site.js')+'\n'+read('form.js');
 const assets = {};
 for(const file of fs.readdirSync(path.join(__dirname,'assets'))) {
   if (!file.endsWith('.webp')) continue;

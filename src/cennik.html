@@ -6,7 +6,7 @@
           <label for="count">Liczba instruktorów</label>
           <div class="stepper">
             <button type="button" class="round" id="less" aria-label="Odejmij instruktora">−</button>
-            <output for="count" id="quantity">5</output>
+            <output for="count" id="quantity">{{initialCount}}</output>
             <button type="button" class="round" id="more" aria-label="Dodaj instruktora">+</button>
           </div>
           <input type="range" min="1" max="15" value="5" id="count">
@@ -21,24 +21,39 @@
               <tr data-max="15"><td>15+</td><td>Indywidualnie</td></tr>
             </tbody></table>
           </details>
+          <div class="module-options">
+            <h2>Dodatkowe moduły</h2>{{moduleOptions}}
+          </div>
         </div>
         <div class="result">
-          <p class="over">Twój abonament</p>
+          <p class="over">Aktualna cena abonamentu</p>
           <div aria-live="polite" aria-atomic="true" id="price">
-            <p><b id="net"></b> <span>netto / mies.</span></p>
-            <p id="gross"></p>
+            <p><b id="net">{{net}}</b> <span>netto / mies.</span></p>
+            <p id="gross">{{gross}}</p>
           </div>
           <dl id="bill">
-            <div><dt>Próg cenowy</dt><dd id="band"></dd></div>
-            <div><dt>VAT (23%) / mies.</dt><dd id="vat"></dd></div>
-            <div><dt>12 miesięcy netto</dt><dd id="yearNet"></dd></div>
-            <div><dt>12 miesięcy brutto</dt><dd id="yearGross"></dd></div>
+            <div><dt>Próg cenowy</dt><dd id="band">{{band}}</dd></div>
+            <div><dt>VAT (23%) / mies.</dt><dd id="vat">{{vat}}</dd></div>
+            <div><dt>12 miesięcy netto</dt><dd id="yearNet">{{yearNet}}</dd></div>
+            <div><dt>12 miesięcy brutto</dt><dd id="yearGross">{{yearGross}}</dd></div>
           </dl>
+          <div id="comparison" aria-live="polite" hidden></div>
           <p id="custom" hidden>Umów bezpłatną prezentację. Omówimy potrzeby Twojej szkoły i przygotujemy indywidualną ofertę.</p>
           <button class="app-btn app-btn-primary" data-start="trial">Testuj za darmo przez 30 dni</button>
           <button class="text-btn" data-start="demo">Umów prezentację <span aria-hidden="true">→</span></button>
         </div>
+        <noscript>
+          <article class="static-prices">
+            <h2>Koszt dla {{initialCount}} instruktorów z modułem dokumentacji</h2>
+            {{example}}
+          </article>
+        </noscript>
       </div>
-      <p class="price-note">Chcesz prowadzić kartę zajęć i książkę ewidencji? Podczas prezentacji omówimy dostęp do dokumentacji w okresie testowym i po jego zakończeniu.</p>
+      <p class="price-note">Moduł elektronicznej dokumentacji, obejmujący elektroniczną kartę kursanta i książkę ewidencji, jest obecnie dostępny bez dodatkowych opłat w ramach otwartych testów. Docelowo będzie opcjonalnym rozszerzeniem w cenie +{{targetPercent}}% abonamentu podstawowego, od {{minimumExtra}} zł netto miesięcznie.</p>
+      <p class="trial-note">Przez 30 dni testujesz bezpłatnie całą aplikację. Jeśli wybierzesz abonament, za dokumentację nadal nie dopłacasz, dopóki trwają otwarte testy modułu.</p>
     </section>
   </div>
+  <section class="wrap faq pricing-faq" id="FAQ">
+    <div class="heading"><h2>Pytania o koszty dokumentacji</h2></div>
+    {{documentationFaq}}
+  </section>
