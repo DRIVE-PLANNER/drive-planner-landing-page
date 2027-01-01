@@ -1,0 +1,18 @@
+{
+  "name": "drive-planner-landing-page",
+  "private": true,
+  "version": "3.5.0",
+  "description": "Drive Planner - strona informacyjna dla szkół jazdy",
+  "engines": {
+    "node": ">=20.1"
+  },
+  "scripts": {
+    "build": "node src/build.cjs && node tests/check-pages.cjs",
+    "test": "node tests/check-pages.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "review": "node tools/review.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

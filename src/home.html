@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; form-action 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Program do zarządzania szkołą jazdy (OSK) | Drive Planner</title>
+  <meta name="description" content="Program dla OSK do planowania jazd, obsługi kursantów, floty i wpłat. Prowadź elektroniczne karty zajęć i książkę ewidencji. Testuj bezpłatnie przez 30 dni.">
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="form.css">
+  <noscript><style>[data-start],.feature-toggle,.toggle,.picker,.gallery figcaption,.review-controls,.calc .result,.choose>:not(.rates),.explore,.inline-link[data-shot]{display:none!important}.bar nav,.bar,.quotes{display:flex;flex-wrap:wrap;position:static}.mast{position:static}.bar{padding-block:1rem}.calc,.gallery-body{grid-template-columns:1fr}.stories .quotes blockquote{flex-grow:1}.review-window{overflow:visible}</style></noscript>
+  <script defer src="site.js"></script>
+  <script defer src="form.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="mast">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="58" height="58">Drive Planner</a>
+    <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Menu główne">
+      <div class="feature-nav"><a href="#FUNKCJE">Funkcje</a><button type="button" class="feature-toggle" aria-label="Podstrony funkcji" aria-expanded="false" aria-controls="topic-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button><div id="topic-menu" hidden>{{topics}}</div></div><a href="#PLAN">Jak to działa</a><a href="#GALERIA">Galeria</a><a href="#OPINIE">Opinie</a><a href="/cennik/">Cennik</a><a href="#FAQ">FAQ</a><a href="#KONTAKT">Kontakt</a><a href="https://drive-planner.pl/login" target="_blank" rel="noopener" class="login">Zaloguj się ↗</a>
+    </nav>
+    <button class="app-btn app-btn-primary app-link" data-start="trial">Testuj za darmo</button>
+  </div>
+</header>
+<main id="tresc">
+  <div class="sky opening">
+    <section class="wrap hero">
+      <div>
+        <h1><span class="over">Program do zarządzania szkołą jazdy</span>Cała szkoła jazdy<br><em>w jednym miejscu</em></h1>
+        <p class="lead">Planuj jazdy ręcznie lub automatycznie. Pozwól kursantom samodzielnie rezerwować terminy. Kontroluj wpłaty i prowadź elektroniczną dokumentację na komputerze lub telefonie.</p>
+        <a class="price-link" href="/cennik/">30 dni za darmo, potem od 100 zł netto miesięcznie za całą szkołę <span aria-hidden="true">→</span></a>
+        <div class="actions">
+          <button class="app-btn app-btn-primary" data-start="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Umów bezpłatną prezentację</button>
+        </div>
+        <button class="text-btn" data-start="trial"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>Testuj za darmo przez 30 dni</button>
+      </div>
+      <div class="showcase">
+        <a class="new" href="#EKK"><strong>Nowość</strong>Elektroniczna karta zajęć <span>↗</span></a>
+        <div class="movie">
+          <a class="movie-link" href="https://www.youtube.com/watch?v=U9mz9A_08TA" target="_blank" rel="noopener">
+            <img fetchpriority="high" src="assets/grafik.webp" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></svg>Obejrzyj prezentację</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap numbers">
+      <div><img src="assets/car.webp" alt=""><p><b>25 000+</b>lekcji w systemie</p></div>
+      <div><img src="assets/users.webp" alt=""><p><b>2 000+</b>aktywnych użytkowników</p></div>
+      <div><img src="assets/monitor.webp" alt=""><p><b>24/7</b>dostęp do systemu</p></div>
+      <div><img src="assets/time.webp" alt=""><p><b>ok. 10 sekund</b>na wstępny grafik</p></div>
+    </div>
+    <a class="explore" href="#FUNKCJE">Poznaj funkcje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <section class="wrap block" id="FUNKCJE">
+    <div class="heading" id="KORZYSCI"><p class="over">Funkcje Drive Planner</p><h2>Na czym Twoja szkoła oszczędzi czas?</h2></div>
+    {{features}}
+    <button id="next-category" class="text-btn" hidden></button>
+  </section>
+  <div class="wash">
+    <section class="wrap block split scenarios" id="PLAN">
+      <div>
+        <p class="over">Organizacja jazd</p>
+        <h2>Twoja szkoła. Twoje zasady.</h2>
+        <p class="intro">Nie musisz zmieniać sposobu pracy. Łącz różne metody planowania, a cały zespół zobaczy aktualny grafik. <button class="inline-link" data-shot="filtry">Zobacz filtry grafiku</button></p>
+        <details name="plan" open><summary>Biuro wpisuje umówione jazdy</summary><p>Dodaj pojedynczy termin lub serię jazd. Przeciągnij zajęcia na inną godzinę i sprawdź, czy zmiana pasuje instruktorowi i kursantowi.</p></details>
+        <details name="plan"><summary>Generator układa plan tygodnia</summary><p>Zbierz dostępność instruktorów i kursantów. Ustaw priorytety kursów i zasady przydzielania jazd. Przejrzyj propozycję i zatwierdź gotowy plan.</p></details>
+        <details name="plan"><summary>Szkoła generuje terminy do zapisów</summary><p>Włącz tworzenie wolnych terminów w generatorze. Kursant wybiera godzinę na telefonie, a szkoła widzi rezerwację w grafiku. <a href="/funkcje/rezerwacje-jazd-online/">Sprawdź zasady rezerwacji</a>.</p></details>
+        <details name="plan"><summary>Instruktor udostępnia wolne godziny</summary><p>Za zgodą szkoły instruktor dodaje pojedynczą jazdę lub serię bez przypisanego kursanta. Na udostępnione terminy kursanci zapisują się sami.</p></details>
+        <details name="plan"><summary>Instruktor umawia jazdy</summary><p>Instruktor ustala godzinę z kursantem i wpisuje ją w swoim kalendarzu. Biuro widzi zmiany od razu.</p></details>
+      </div>
+      <div class="schedule-views">
+        <figure>
+          <button data-shot="widoki" aria-label="Powiększ widok - Drive Planner na komputerze, tablecie i telefonie"><img loading="lazy" src="assets/widoki.webp" alt="Drive Planner na komputerze, tablecie i telefonie"></button>
+          <figcaption>Drive Planner na komputerze, tablecie i telefonie</figcaption>
+        </figure>
+        <figure hidden>
+          <button data-shot="grafik" aria-label="Powiększ widok - Tygodniowy plan jazd w panelu szkoły"><img loading="lazy" src="assets/grafik.webp" alt="Tygodniowy plan jazd w panelu szkoły"></button>
+          <figcaption>Tygodniowy plan jazd w panelu szkoły</figcaption>
+        </figure>
+        <figure hidden>
+          <div class="phones"><button data-shot="terminarz" aria-label="Powiększ widok - Terminarz kursanta z trzema wolnymi jazdami"><img loading="lazy" src="assets/terminarz.webp" alt="Terminarz kursanta z trzema wolnymi jazdami"></button><button data-shot="rezerwacja" aria-label="Powiększ widok - Szczegóły jazdy z przyciskiem rezerwacji"><img loading="lazy" src="assets/rezerwacja.webp" alt="Szczegóły jazdy z przyciskiem rezerwacji"></button></div>
+          <figcaption>Wolne terminy i szczegóły rezerwacji na telefonie</figcaption>
+        </figure>
+        <figure hidden>
+          <button data-shot="seria" aria-label="Powiększ widok - Ustawienia powtarzania i podgląd serii lekcji"><img loading="lazy" src="assets/seria.webp" alt="Ustawienia powtarzania i podgląd serii lekcji"></button>
+          <figcaption>Ustawienia powtarzania i podgląd serii lekcji</figcaption>
+        </figure>
+        <figure hidden>
+          <button data-shot="tydzien" aria-label="Powiększ widok - Tydzień instruktora z zaplanowanymi jazdami"><img loading="lazy" src="assets/tydzien.webp" alt="Tydzień instruktora z zaplanowanymi jazdami"></button>
+          <figcaption>Tydzień instruktora z zaplanowanymi jazdami</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <section class="wrap block split" id="EKK">
+    <button data-shot="karta" class="ekk-shot" aria-label="Powiększ kartę kursanta"><img loading="lazy" src="assets/karta.webp" alt="Uzupełniona karta kursanta z podpisami po zajęciach"></button>
+    <div>
+      <p class="over">Elektroniczna dokumentacja OSK</p>
+      <h2>Karta zajęć i książka ewidencji</h2>
+      <p class="intro">Od pierwszej lekcji po przekazanie dokumentów kursantowi. Sprawdź w jednym miejscu godziny, podpisy i wyniki egzaminów.</p>
+      <ul class="checks"><li>Przy wydaniu karty do książki trafia kolejna pozycja. Możesz też uzupełnić wcześniejsze wpisy ręcznie.</li><li>Instruktor podpisuje wpis po zajęciach, a kursant potwierdza ich odbycie w aplikacji.</li><li>Po zakończeniu szkolenia kierownik OSK podpisuje kartę profilem zaufanym lub podpisem kwalifikowanym.</li><li>Po wgraniu i sprawdzeniu pliku szkoła może pobrać komplet dokumentów i przekazać go kursantowi.</li></ul>
+      <div class="doc-links"><a class="text-btn" href="/funkcje/elektroniczna-karta-kursanta-i-dokumentacja/">Jak działa EKK? →</a><a class="text-btn" href="/funkcje/elektroniczna-ksiazka-ewidencji-osk/">Książka ewidencji →</a></div>
+    </div>
+  </section>
+  <div class="wash">
+    <section class="wrap block split scenarios" id="ROLE">
+      <div>
+        <p class="over">Dostęp do aplikacji</p>
+        <h2>Jedna platforma. Cała szkoła jazdy.</h2>
+        <p class="intro">Każdy korzysta z własnego konta. Właściciel określa zakres dostępu biura i instruktorów. Informacje o tej samej jeździe trafiają do właściwych osób.</p>
+        <details name="role" open><summary>Właściciel OSK</summary><p>Sprawdzasz statystyki, wpłaty i pracę kadry. Ustalasz rodzaje kursów, progi płatności, reguły rezerwacji i terminy odwoływania jazd.</p></details>
+        <details name="role"><summary>Pracownik biura</summary><p>W panelu szkoły układasz grafik, zapisujesz kursantów i prowadzisz dokumentację. Masz dostęp do tych danych i ustawień, które właściciel udostępnił biuru.</p></details>
+        <details name="role"><summary>Instruktor</summary><p>Podajesz dostępność, prowadzisz zajęcia i potwierdzasz przejechane godziny. W zależności od uprawnień możesz też zapisać kursanta na kurs i odnotować wpłatę.</p></details>
+        <details name="role"><summary>Kursant</summary><p>Podajesz dostępność, rezerwujesz jazdę i dostajesz powiadomienia o zmianach. Sprawdzasz terminy, przejechane godziny i wpłaty na telefonie.</p></details>
+      </div>
+      <div class="schedule-views">
+        <figure>
+          <button data-shot="statystyki" aria-label="Powiększ widok - Podsumowanie zajęć i godzin w panelu szkoły"><img loading="lazy" src="assets/statystyki.webp" alt="Podsumowanie zajęć i godzin w panelu szkoły"></button>
+          <figcaption>Podsumowanie zajęć i godzin w panelu szkoły</figcaption>
+        </figure>
+        <figure hidden>
+          <button data-shot="biuro" aria-label="Powiększ widok - Zakres dostępu biura do ustawień szkoły"><img loading="lazy" src="assets/biuro.webp" alt="Zakres dostępu biura do ustawień szkoły"></button>
+          <figcaption>Zakres dostępu biura do ustawień szkoły</figcaption>
+        </figure>
+        <figure hidden>
+          <button data-shot="podpis" aria-label="Powiększ widok - Potwierdzenie zajęć przez instruktora"><img loading="lazy" src="assets/podpis.webp" alt="Potwierdzenie zajęć przez instruktora"></button>
+          <figcaption>Potwierdzenie zajęć przez instruktora</figcaption>
+        </figure>
+        <figure hidden>
+          <div class="phones"><button data-shot="terminarz" aria-label="Powiększ widok - Terminarz kursanta z trzema wolnymi jazdami"><img loading="lazy" src="assets/terminarz.webp" alt="Terminarz kursanta z trzema wolnymi jazdami"></button><button data-shot="podsumowanie" aria-label="Powiększ widok - Liczba godzin i saldo kursu"><img loading="lazy" src="assets/podsumowanie.webp" alt="Liczba godzin i saldo kursu"></button></div>
+          <figcaption>Terminarz i podsumowanie kursu</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <div>
+    <section class="wrap block gallery" id="GALERIA">
+      <div class="heading"><p class="over">Galeria aplikacji</p><h2>Zobacz Drive Planner od środka</h2></div>
+      <div class="gallery-tabs" role="group" aria-label="Kategoria galerii" hidden></div>
+      <div class="gallery-body">
+        <div class="picker" role="group" aria-label="Wybierz ekran aplikacji"></div>
+        <figure><button class="frame" aria-label="Powiększ zrzut ekranu"><img id="slide" loading="lazy" alt="Grafik" src="assets/grafik.webp"></button>
+          <figcaption><button class="round" data-change="-1" aria-label="Poprzedni ekran">‹</button><span id="caption" aria-live="polite"></span><button class="round" data-change="1" aria-label="Następny ekran">›</button></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <div class="stories">
+  <section class="wrap block" id="OPINIE">
+    <div class="heading"><p class="over">Opinie użytkowników</p><h2>Co mówią o nas szkoły jazdy?</h2></div>
+    <div class="review-window"><div class="cards quotes">
+      <blockquote><img src="assets/czalek.webp" alt="OSK CZaLek"><strong>Planowanie grafiku</strong><p>„Wcześniej układanie grafiku zajmowało mi pół dnia. Teraz mam to gotowe o wiele szybciej, mam przejrzystość i pełną kontrolę.”</p><cite>Czarek, właściciel OSK CZaLek</cite></blockquote>
+      <blockquote><img src="assets/winiarski.webp" alt="Nauka Jazdy Winiarski"><strong>Aplikacja dla kursantów</strong><p>„Kursanci chwalą ją za prostotę obsługi i jasne informacje o postępach w szkoleniu.”</p><cite>Michał, właściciel OSK<br>Nauka Jazdy Winiarski</cite></blockquote>
+      <blockquote><img src="assets/ziolo.webp" alt="Nauka Jazdy ZIOŁO"><strong>Przypomnienia o pojazdach</strong><p>„Przypomina też o kończących się badaniach i ubezpieczeniach, a zespół chętnie wdraża nasze sugestie.”</p><cite>Właściciel OSK<br>Nauka Jazdy ZIOŁO</cite></blockquote>
+      <blockquote><img src="assets/czalek.webp" alt="OSK CZaLek"><strong>Tydzień instruktora</strong><p>„Początkowo nie byliśmy przekonani co do rozwiązania, ale teraz wyraźnie widzimy jego korzyści. Mamy grafik jazd gotowy na cały tydzień z wyprzedzeniem.”</p><cite>Instruktorzy OSK CZaLek</cite></blockquote>
+    </div></div>
+    <div class="review-controls" role="group" aria-label="Przewijanie opinii">
+      <button class="round" data-direction="-1" aria-label="Poprzednia opinia">‹</button>
+      <button class="round" id="pause" aria-label="Zatrzymaj przewijanie opinii"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg></button>
+      <button class="round" data-direction="1" aria-label="Następna opinia">›</button>
+    </div>
+    <p class="together"><b>Rozwijamy Drive Planner wspólnie ze szkołami jazdy.</b> Brakuje Ci funkcji, która ułatwiłaby pracę w Twoim OSK? Opowiedz nam o niej podczas prezentacji.</p>
+  </section>
+  </div>
+  <section class="wrap block start" id="START">
+    <div class="heading"><h2>Jak zacząć z Drive Planner?</h2><p>Korzystasz już z innego systemu lub arkusza? <strong>Pomożemy Ci we wdrożeniu</strong> i możemy przygotować import danych dopasowany do potrzeb Twojej szkoły.</p></div>
+    <ol class="steps">
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M10 8l5 3-5 3z"/></svg></span><h3>Wybierz, jak zacząć</h3><p>Poproś o konto testowe albo umów prezentację.</p></li>
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0m3-7h5m-5 5h4"/></svg></span><h3>Zostaw dane</h3><p>Skontaktujemy się z Tobą, żeby umówić prezentację lub przygotować konto testowe.</p></li>
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><h3>Wypróbuj system</h3><p>Przez 30 dni bezpłatnie testuj pełny zakres funkcji. Pomożemy w konfiguracji szkoły.</p></li>
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4-2 5 1 4-1 5 3v8l-3 1-3 3-3-1-2 1-5-4-2-1zM12 6l-4 5c1 2 3 1 5-1l6 6m-5-1 3 3m-6-1 2 2"/></svg></span><h3>Zdecyduj</h3><p>Po testach wybierasz, czy chcesz korzystać z abonamentu.</p></li>
+    </ol>
+    <div class="guide"><div><h3>Pomoc krok po kroku w aplikacji</h3><p>Interaktywny samouczek prowadzi przez dodanie instruktora, pojazdu, kursanta i pierwszej lekcji. W panelu pomocy wyszukasz instrukcję dla swojego ekranu. Możesz ją przerwać i wznowić w dowolnej chwili.</p><button class="inline-link" data-shot="pomoc">Zobacz panel pomocy</button></div><button data-shot="krok" aria-label="Powiększ widok - Samouczek dodawania instruktora w aplikacji"><img loading="lazy" src="assets/krok.webp" alt="Samouczek dodawania instruktora w aplikacji"></button></div>
+  </section>
+  <section class="wrap block" id="KONTAKT" aria-label="Kontakt"><div id="dp-contact"><noscript>Włącz JavaScript, aby umówić prezentację lub poprosić o konto testowe.</noscript></div></section>
+  <section class="wrap block faq" id="FAQ">
+    <div class="heading"><p class="over">FAQ</p><h2>O co pytają właściciele OSK?</h2></div>
+    <details><summary>Czy mogę bezpłatnie wypróbować Drive Planner przez 30 dni?</summary><p>Tak. Od aktywacji konta masz 30 dni na sprawdzenie systemu w swojej szkole. Pomożemy Ci w konfiguracji.</p></details>
+    <details><summary>Ile kosztuje abonament po 30 dniach?</summary><p>Od 100 zł netto miesięcznie dla szkoły z jednym aktywnym instruktorem. Cenę ustalamy na podstawie liczby aktywnych instruktorów w ostatnim dniu miesiąca. <a href="/cennik/">Oblicz koszt dla swojej szkoły</a>.</p></details>
+    <details><summary>Ile trwa wdrożenie i od czego zacząć?</summary><p>Wdrożenie trwa zwykle od jednego weekendu do dwóch tygodni, zależnie od liczby kursantów, ilości danych i czasu na konfigurację. Pomożemy Ci skonfigurować Drive Planner i zaplanować pierwsze jazdy. Jeśli masz już dane w arkuszu lub innym systemie, możemy przygotować import dopasowany do potrzeb Twojej szkoły.</p></details>
+    <details><summary>Czy mogę łączyć różne sposoby planowania jazd?</summary><p>Tak. Biuro może wpisywać jazdy ręcznie, a generator ułożyć plan lub przygotować wolne godziny do rezerwacji. Instruktorzy mogą udostępniać terminy albo umawiać się bezpośrednio z kursantami. <a href="#PLAN">Porównaj pięć sposobów planowania</a>.</p></details>
+    <details><summary>Czy kursanci mogą sami rezerwować jazdy?</summary><p>Tak. Szkoła decyduje, które godziny udostępnia i na jakich zasadach można odwołać jazdę. Kursant wybiera termin na telefonie, a biuro widzi rezerwację w grafiku. <a href="/funkcje/rezerwacje-jazd-online/">Jak działają rezerwacje online?</a></p></details>
+    <details><summary>Czy instruktor i kursant muszą instalować aplikację ze sklepu?</summary><p>Nie. Drive Planner działa w przeglądarce na komputerze, tablecie i telefonie. Na obsługiwanych urządzeniach możesz też dodać aplikację do ekranu głównego bez pobierania jej ze sklepu. <a href="/funkcje/aplikacja-dla-instruktora-i-kursanta/">Zobacz aplikację na telefonie</a>.</p></details>
+    <details><summary>Jakie dokumenty mogę prowadzić w module EKK?</summary><p>Elektroniczną <a href="/funkcje/elektroniczna-karta-kursanta-i-dokumentacja/">kartę przeprowadzonych zajęć</a> i <a href="/funkcje/elektroniczna-ksiazka-ewidencji-osk/">książkę ewidencji</a> osób szkolonych. Na karcie sprawdzisz też potwierdzenia zajęć i wyniki egzaminów wewnętrznych.</p></details>
+    <details><summary>Czy dane mojej szkoły są bezpieczne?</summary><p>Dane każdej szkoły są oddzielone od danych innych ośrodków. Użytkownicy logują się na własne konta przez szyfrowane połączenie HTTPS. Właściciel ustala uprawnienia biura i instruktorów. Może między innymi ograniczyć dostęp do numerów PESEL i PKK kursantów.</p></details>
+    <div id="extra-faq">
+      <details><summary>Czy muszę umówić prezentację, żeby otrzymać konto testowe?</summary><p>Nie. Wybierz „Konto testowe (30 dni)” i podaj dane szkoły. Przygotujemy konto i wyślemy Ci e-mail z instrukcją aktywacji.</p></details>
+      <details><summary>Po co podawać NIP i adres szkoły?</summary><p>Dane szkoły weryfikujemy przed aktywacją konta testowego. Do umówienia prezentacji wystarczą nazwa OSK, e-mail i numer telefonu.</p></details>
+      <details><summary>Jak działa automatyczny generator grafiku jazd?</summary><p>Kursanci i instruktorzy zaznaczają swoją dostępność. Generator przygotowuje plan tygodnia, uwzględniając ustawienia szkoły i progi wpłat. Biuro może poprawić propozycję przed zatwierdzeniem. <a href="#PLAN">Zobacz sposoby planowania</a>.</p></details>
+      <details><summary>Czy mogę zobaczyć grafik tylko jednego instruktora?</summary><p>Tak. W filtrach grafiku wybierz instruktora, kursanta lub pojazd. Możesz też ukryć notatki i informacje o dostępności. Na telefonie instruktorzy i kursanci mogą przełączać się między listą zajęć a kalendarzem. <button class="inline-link" data-shot="filtry">Zobacz filtry grafiku</button></p></details>
+      <details><summary>Czy mogę poprawić grafik przed zatwierdzeniem?</summary><p>Tak. Możesz zmienić godziny zajęć, przenieść jazdę do innego instruktora, dodać termin lub usunąć go z planu. Możesz też planować ręcznie od początku.</p></details>
+      <details><summary>Co się dzieje, gdy kursant zalega z ratą?</summary><p>Jeśli włączysz progi płatności i kursant przekroczy ustalony próg godzin bez wymaganej wpłaty, generator pominie go przy planowaniu. Przy ręcznym wpisywaniu jazdy zobaczysz ostrzeżenie o brakującej wpłacie.</p></details>
+      <details><summary>Co widzą instruktorzy, kursanci i pracownicy biura?</summary><p>Kursant sprawdza swój plan, przejechane godziny i wpłaty. Instruktor prowadzi zajęcia i ocenia umiejętności kursantów. Właściciel ustala, do jakich danych i czynności ma dostęp biuro.</p></details>
+      <details><summary>Jak aplikacja przypomina o jazdach?</summary><p>Kursanci i instruktorzy otrzymują powiadomienia o terminach i zmianach przez e-mail lub aplikację na telefonie.</p></details>
+      <details><summary>Jak rozliczyć godziny instruktorów?</summary><p>W statystykach wybierz okres oraz instruktora. Raport PDF zawiera zajęcia i sumę godzin. Raporty wszystkich instruktorów pobierzesz razem w archiwum ZIP.</p></details>
+      <details><summary>Gdzie wpisuje się numer PKK kursanta?</summary><p>Numer Profilu Kandydata na Kierowcę wpisujesz w danych kursanta. Możesz go uzupełnić później. Właściciel szkoły decyduje, czy biuro ma dostęp do tego numeru.</p></details>
+      <details><summary>Czy szkoła podpisuje kartę i przekazuje ją kursantowi?</summary><p>Tak. Po zakończeniu szkolenia kierownik OSK pobiera kartę i podpisuje ją profilem zaufanym na gov.pl („Podpis ePUAP”) lub podpisem kwalifikowanym. Po wgraniu i sprawdzeniu podpisu szkoła może przekazać kursantowi paczkę z podpisanym XML, podglądem HTML i PDF. Przy przerwanym szkoleniu aplikacja wymaga podpisu kwalifikowanego.</p></details>
+      <details><summary>Czy mogę pobrać elektroniczną dokumentację poza aplikację?</summary><p>Tak. Pobierzesz <a href="/funkcje/elektroniczna-karta-kursanta-i-dokumentacja/">kartę przeprowadzonych zajęć</a> w formacie PDF lub XML, a <a href="/funkcje/elektroniczna-ksiazka-ewidencji-osk/">książkę ewidencji</a> w PDF, w całości lub tylko wybrane pozycje. Po sprawdzeniu podpisu kierownika możesz też pobrać dla kursanta archiwum ZIP z podpisanym plikiem XML, podglądem HTML i PDF.</p></details>
+      <details><summary>Czy można kontynuować papierową książkę ewidencji?</summary><p>Tak. Zachowaj numerację i dopisz wcześniejsze pozycje bez tworzenia kont kursantów. <a href="/funkcje/elektroniczna-ksiazka-ewidencji-osk/">Zobacz, jak prowadzić książkę ewidencji</a>.</p></details>
+      <details><summary>Jak sprawdzić, kiedy samochód jest wolny?</summary><p>Włącz dostępność pojazdów w filtrach i pogrupuj grafik według auta. Przy każdym pojeździe sprawdzisz też polisy i przeglądy. <a href="/funkcje/zarzadzanie-flota-osk/">Poznaj zarządzanie flotą</a>.</p></details>
+      <details><summary>W jakich językach działa aplikacja?</summary><p>Każdy użytkownik może wybrać polski, angielski lub ukraiński na ekranie logowania i w menu swojego konta.</p></details>
+    </div>
+    <button id="more-faq" class="app-btn outline" aria-controls="extra-faq" aria-expanded="true" hidden>Pokaż wszystkie pytania</button>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img width="44" height="44" src="assets/logo.webp" alt="">Drive Planner</a><a href="#FUNKCJE">Funkcje</a>{{topics}}<a href="/cennik/">Cennik</a><a href="#ROLE">Panele użytkowników</a><a href="#FAQ">FAQ</a><a href="https://start.drive-planner.pl/blog/">Blog</a><a href="#KONTAKT">Kontakt</a><a href="https://start.drive-planner.pl/polityka-prywatnosci/" target="_blank" rel="noopener">Polityka prywatności</a><a href="https://www.facebook.com/DrivePlannerPL" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 22v-9h3l.6-3.5H14V7c0-1 .4-1.6 1.8-1.6H18V2.2l-3-.2c-3 0-5 1.8-5 5v2.5H7V13h3v9Z"/></svg>Facebook</a><a href="https://www.instagram.com/driveplanner.pl/" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".65"/></svg>Instagram</a><small>Administrator danych formularza - Kamil Bąk, NIP 8641971960. Dane kontaktowe znajdziesz w <a href="https://start.drive-planner.pl/polityka-prywatnosci/">polityce prywatności</a>.</small></div></footer>
+<dialog id="lightbox" aria-label="Podgląd ekranu aplikacji">
+  <div>
+    <p></p>
+    <button class="round zoom" aria-label="Pokaż w pełnej rozdzielczości" aria-pressed="false">+</button>
+    <button class="round close" aria-label="Zamknij podgląd" autofocus>×</button>
+    <div class="detail-view" tabindex="0" role="region" aria-label="Zrzut ekranu"><img alt=""></div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,194 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const topics = require('./topics.json');
+const groups = require('./features.json');
+const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
+const output = path.join(__dirname, '../docs');
+const local = path.join(__dirname, '../local');
+const domain = 'https://start.drive-planner.pl';
+const byKey = key => topics.find(t=>t.key===key);
+const link = (t,label=t.name) => '<a href="/funkcje/'+t.slug+'/">'+label+'</a>';
+const links = topics.map(t=>link(t)).join('');
+const features = '<div class="filters" role="group" aria-label="Obszar pracy szkoły" hidden>'+
+  groups.map(([key,name],i)=>'<button data-category="'+key+'" aria-controls="modules" aria-pressed="'+(i===0)+'">'+name+'</button>').join('')+
+  '</div><div class="cards" id="modules">'+groups.map(([key,,cards])=>cards.map(([icon,name,copy,to,label])=>{
+    const action = to.startsWith('@') ? '<button data-shot="'+to.slice(1)+'">'+label+'</button>' : link(byKey(to),label);
+    return '<article data-group="'+key+'"><img loading="lazy" src="assets/'+icon+'.webp" alt=""><h3>'+name+'</h3><p>'+copy+'</p>'+action+'</article>';
+  }).join('\n')).join('\n')+'</div>';
+const home = read('home.html').replaceAll('{{topics}}', links).replace('{{features}}', features);
+const header = home.slice(0,home.indexOf('<main')).replaceAll('href="#','href="/#').replace('/#tresc','#tresc');
+const footer = home.slice(home.indexOf('<footer>')).replaceAll('href="#','href="/#');
+const contact = home.match(/<section [^>]+id="KONTAKT".*?<\/section>/)[0];
+const start = home.slice(home.indexOf('<section class="wrap block start"'),home.indexOf(contact));
+const pages = {'/':home};
+
+function page(route, title, description, body) {
+  pages[route] = header.replace(/<title>.*?<\/title>/, '<title>'+title+' | Drive Planner</title>')
+    .replace(/<meta name="description".*?>/, '<meta name="description" content="'+description+'">')
+    + '<main id="tresc">' + body + contact + '</main>' + footer;
+}
+const prices = read('cennik.html');
+const minPrice = Number(prices.match(/data-max="1" data-net="(\d+)"/)[1]);
+if (!home.includes('potem od '+minPrice+' zł netto miesięcznie') || !home.includes('Od '+minPrice+' zł netto miesięcznie')) throw Error('Sprawdź cenę w hero i FAQ');
+page('/cennik/', 'Cennik programu dla OSK', 'Oblicz miesięczny abonament Drive Planner dla swojej szkoły jazdy. Sprawdź progi cenowe i zamów 30 dni bezpłatnych testów.',
+  prices + start);
+
+function figure(id,caption,lazy=false) {
+  const shot = (key,alt) => '<button data-shot="'+key+'" aria-label="Powiększ widok - '+alt+'"><img '+(lazy?'loading="lazy" ':'')+'src="assets/'+key+'.webp" alt="'+alt+'"></button>';
+  const labels = {terminarz:'Trzy wolne terminy i zaplanowana jazda',rezerwacja:'Szczegóły jazdy przed rezerwacją',podsumowanie:'Wpłaty i liczba godzin na kursie'};
+  const image = Array.isArray(id) ? '<div class="phones">'+id.map(k=>shot(k,labels[k])).join('')+'</div>' : shot(id,caption);
+  return '<div class="schedule-views"><figure>'+image+'<figcaption>'+caption+'</figcaption></figure></div>';
+}
+for (const t of topics) {
+  const [detail,title,body,caption] = t.example;
+  page('/funkcje/'+t.slug+'/',t.seo||t.title,t.description,`
+    <div class="topic-top">
+      <section class="wrap split block topic">
+        <div>
+          <a class="back" href="/#FUNKCJE">← Wszystkie funkcje</a>
+          <p class="over">${t.eyebrow}</p>
+          <h1>${t.title}</h1>
+          <p class="lead">${t.intro}</p>
+          <div class="actions"><button class="app-btn app-btn-primary" data-start="trial">Testuj za darmo przez 30 dni</button><a class="app-btn outline" href="/cennik/">Cennik</a></div>
+          <button class="text-btn" data-start="demo">Umów prezentację →</button>
+        </div>
+        ${figure(t.shot,t.alt)}
+      </section>
+    </div>
+    <section class="wrap topic-steps">
+      <div class="heading"><h2>${t.heading}</h2></div>
+      <ol class="steps">${t.steps.map(([h,p])=>'<li><h3>'+h+'</h3><p>'+p+'</p></li>').join('')}</ol>
+    </section>
+    <div class="wash"><section class="wrap split example">
+      ${figure(detail,caption,true)}
+      <div><p class="over">W praktyce</p><h2>${title}</h2><p class="intro">${body}</p>
+      <button class="text-btn" data-start="demo">Umów bezpłatną prezentację →</button></div>
+    </section></div>
+    <section class="wrap block faq" id="FAQ">
+      <div class="heading"><h2>Pytania szkół jazdy</h2></div>
+      ${t.faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}
+      <div class="related">${t.related.map(key=>link(byKey(key),byKey(key).name+' →')).join('')}</div>
+    </section>`);
+}
+
+// Wymiary z nagłówków WebP. Gdy dostępna jest miniatura, powiększenie nadal używa oryginału.
+const dimensions = new Map();
+for (const file of fs.readdirSync(path.join(__dirname,'assets')).filter(f=>f.endsWith('.webp'))) {
+  const data = fs.readFileSync(path.join(__dirname,'assets',file));
+  const fmt = data.toString('ascii',12,16);
+  const size = fmt==='VP8L' ? [1+(data.readUInt32LE(21)&16383),1+((data.readUInt32LE(21)>>>14)&16383)]
+    : fmt==='VP8X' ? [1+data.readUIntLE(24,3),1+data.readUIntLE(27,3)] : [data.readUInt16LE(26),data.readUInt16LE(28)];
+  dimensions.set(file.slice(0,-5),size);
+}
+const variants = Object.fromEntries([...dimensions.keys()].filter(k=>dimensions.has(k+'-720')).map(k=>[k,dimensions.get(k)[0]]));
+function optimize(html) {
+  return html.replace(/<img [^>]*src="assets\/([\w-]+)\.webp"[^>]*>/g,(tag,k)=>{
+    const [width,height] = dimensions.get(k);
+    const gallery = tag.includes('id="slide"');
+    let attrs = gallery ? Object.entries(variants).map(([k,w])=>' data-'+k+'="'+w+'"').join('')
+      : tag.includes('width=') ? '' : ' width="'+width+'" height="'+height+'"';
+    if (gallery) attrs+=' width="'+width+'" height="'+height+'"';
+    if (tag.includes('fetchpriority')) return tag.replace('grafik.webp','grafik-720.webp').slice(0,-1)+' width="720" height="'+dimensions.get('grafik-720')[1]+'">';
+    if (variants[k]) attrs+=' sizes="'+(gallery?'(max-width:860px) 91vw, 75vw':'(max-width:860px) 91vw, 46vw')+'" srcset="assets/'+k+'-720.webp 720w, assets/'+k+'.webp '+width+'w"';
+    if(k==='winiarski') return tag.replace('winiarski.webp','winiarski-small.webp').slice(0,-1)+' loading="lazy" width="272" height="'+dimensions.get('winiarski-small')[1]+'">';
+    if (/^(czalek|winiarski|ziolo)$/.test(k)) attrs+=' loading="lazy"';
+    return tag.slice(0,-1)+attrs+'>';
+  });
+}
+
+// Metadane w HTML, niezależne od JS. Podgląd pozostaje noindex.
+function metadata(html,route) {
+  const url=domain+route;
+  const title=html.match(/<title>(.*?)<\/title>/)[1];
+  const description=html.match(/name="description" content="([^"]+)"/)[1];
+  const plain = s=>s.replace(/<button.*?<\/button>/g,'').replace(/<[^>]+>/g,'').trim();
+  const questions=[...html.slice(html.indexOf('id="FAQ"')).matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)]
+    .map(([,q,a])=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}));
+  const org={'@type':'Organization','@id':domain+'/#organizacja',name:'Drive Planner',url:domain+'/',logo:domain+'/assets/logo.webp'};
+  org.sameAs = [...html.matchAll(/href="(https:\/\/www\.(?:instagram|facebook)\.com\/[^"]+)"/g)].map(m=>m[1]);
+  const publisher={'@id':org['@id']};
+  const site={'@type':'WebSite','@id':domain+'/#witryna',name:'Drive Planner',url:domain+'/',inLanguage:'pl',publisher};
+  const graph=[org,site,{'@type':'WebPage','@id':url,url,name:title,description,inLanguage:'pl',publisher,isPartOf:{'@id':site['@id']}}];
+  if (route==='/') graph.push({
+    '@type':['SoftwareApplication','WebApplication'],'@id':domain+'/#aplikacja',name:'Drive Planner',
+    applicationCategory:'BusinessApplication',operatingSystem:'Web',browserRequirements:'Przeglądarka internetowa z JavaScript',
+    inLanguage:['pl','en','uk'],url,description,publisher,featureList:groups.flatMap(([, ,cards])=>cards.map(([,name])=>name)),
+    offers:{'@type':'Offer',url:domain+'/cennik/',name:'Abonament miesięczny dla szkoły z jednym aktywnym instruktorem',
+      description:'Cena netto za miesiąc. Bezpłatny okres testowy trwa 30 dni.',price:minPrice,priceCurrency:'PLN',
+      priceSpecification:{'@type':'UnitPriceSpecification',price:minPrice,priceCurrency:'PLN',valueAddedTaxIncluded:false,unitCode:'MON'}}
+  });
+  else graph.push({'@type':'BreadcrumbList',itemListElement:[['Drive Planner',domain+'/'],[title.split(' | ')[0],url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
+  if(questions.length) graph.push({'@type':'FAQPage',mainEntity:questions});
+  return html.replace('</head>',`  <link rel="canonical" href="${url}">
+  <meta property="og:site_name" content="Drive Planner">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${domain}/assets/widoki.webp">
+  <meta property="og:image:alt" content="Drive Planner na komputerze, tablecie i telefonie">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
+</head>`);
+}
+function questionsInHtml(html) {
+  return html.includes('id="FAQ"') ? (html.split('id="FAQ"')[1].match(/<details>/g)||[]).length : 0;
+}
+// Adresy zasobów i linki wewnętrzne działają w domenie głównej i w podkatalogu Pages.
+function forPages(html, route) {
+  const prefix = '../'.repeat(route.split('/').filter(Boolean).length) || './';
+  return html
+    .replace(/\b(href|src)="\/(?!\/)/g, (_, attr) => attr + '="' + prefix)
+    .replace(/\b(href|src)="(?=assets\/|(?:form|site)\.(?:css|js)")/g, (_, attr) => attr + '="' + prefix)
+    .replace(/(srcset="|, )assets\//g, (_, before) => before + prefix + 'assets/');
+}
+
+fs.mkdirSync(path.join(output, 'assets'), {recursive:true});
+fs.mkdirSync(local, {recursive:true});
+fs.writeFileSync(path.join(output, '.nojekyll'), '');
+for (const file of ['site.js', 'site.css', 'form.js', 'form.css']) {
+  fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
+}
+for (const key of dimensions.keys()) {
+  const file = path.join('assets', key + '.webp');
+  fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
+}
+for (const [route, html] of Object.entries(pages)) {
+  const dir = path.join(output, route);
+  fs.mkdirSync(dir,{recursive:true});
+  const result = forPages(metadata(optimize(html),route), route);
+  if (questionsInHtml(result) !== (JSON.parse(result.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'].find(node => node['@type']==='FAQPage')?.mainEntity.length || 0)) throw Error('FAQ '+route);
+  fs.writeFileSync(path.join(dir,'index.html'),result);
+}
+fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(pages).map(route=>'  <url><loc>'+domain+route+'</loc></url>').join('\n')+'\n</urlset>\n');
+
+// Podgląd do otwarcia z dysku - wszystkie podstrony, obrazy i skrypty w jednym pliku.
+const parts = Object.entries(pages).map(([route,html])=>{
+  const content = html.slice(html.indexOf('<body'),html.indexOf('</body>')).replace('<body id="top">','');
+  return `<template data-page="${route}" data-title="${html.match(/<title>(.*?)<\/title>/)[1]}">${content}</template>`;
+});
+const css = read('site.css') + '\n' + read('form.css');
+let markup = (home.slice(0,home.indexOf('<link rel="stylesheet"'))+'<style>'+css+'</style></head><body id="top">'+parts.join('\n'))
+  .replace('object-src', "script-src 'unsafe-inline'; object-src")
+  .replaceAll('href="/','href="?page=/');
+const js = read('site.js')+'\n'+read('form.js');
+const assets = {};
+for(const file of fs.readdirSync(path.join(__dirname,'assets'))) {
+  if (!file.endsWith('.webp')) continue;
+  const key = file.split('.')[0];
+  const src = 'assets/'+file;
+  if (!markup.includes(src) && !js.includes("'"+key+"'")) continue;
+  const data = 'data:image/webp;base64,'+fs.readFileSync(path.join(__dirname,src)).toString('base64');
+  if (js.includes("['"+key+"',") || markup.includes('src="'+src+'"')) assets[key]=data;
+  markup=markup.replaceAll('src="'+src+'"','data-img="'+key+'"').replaceAll(src,data);
+}
+const boot = `const embedded=${JSON.stringify(assets)};
+const pages = [...document.querySelectorAll('template[data-page]')];
+const selected = pages.find(t=>t.dataset.page===new URLSearchParams(location.search).get('page')) || pages[0];
+document.title=selected.dataset.title;
+document.body.prepend(selected.content.cloneNode(true));
+pages.forEach(t=>t.remove());
+document.querySelectorAll('img[data-img]').forEach(img=>img.src=embedded[img.dataset.img]);
+`;
+fs.writeFileSync(path.join(local,'Drive-Planner-podglad.html'),markup+'<script>'+boot+js+'</script></body></html>');
+console.log('Strony',Object.keys(pages));

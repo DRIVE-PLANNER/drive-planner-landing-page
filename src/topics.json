@@ -1,0 +1,526 @@
+[
+  {
+    "key": "plan",
+    "slug": "automatyczny-grafik-jazd",
+    "name": "Grafik jazd",
+    "title": "Jak ułożyć grafik jazd w szkole nauki jazdy?",
+    "seo": "Grafik jazd dla OSK - generator i ręczne planowanie",
+    "description": "Zaplanuj jazdy ręcznie lub z generatorem. Sprawdź dostępność instruktorów i pojazdów, dodawaj serie lekcji i zmieniaj terminy na grafiku OSK.",
+    "eyebrow": "Organizacja jazd",
+    "shot": "grafik",
+    "alt": "Tygodniowy grafik jazd w panelu szkoły",
+    "intro": "Część kursantów ma stałe terminy, inni co tydzień pracują na inną zmianę. Wpisz umówione jazdy, a przy planowaniu pozostałych skorzystaj z generatora.",
+    "heading": "Od dostępności do gotowego grafiku",
+    "steps": [
+      [
+        "Zbierz dostępność",
+        "Instruktorzy i kursanci podają wolne godziny. Sprawdź nieobecności i przypomnij o dostępności tylko osobom, które jeszcze jej nie podały."
+      ],
+      [
+        "Ustaw priorytety",
+        "Wybierz długość zajęć i priorytety instruktorów oraz typów kursów. Zdecyduj, czy generator ma wykorzystać krótsze przerwy na jazdy."
+      ],
+      [
+        "Zatwierdź plan",
+        "Sprawdź propozycję, dopisz jazdy ręcznie lub przeciągnij je na inny termin. Po zatwierdzeniu każdy widzi swoje zajęcia."
+      ]
+    ],
+    "example": [
+      "przesuwanie",
+      "Instruktor potrzebuje zastępstwa",
+      "Przeciągnij jazdę do kolumny innego instruktora. Zanim potwierdzisz zmianę, porównasz oba terminy i sprawdzisz, kto otrzyma powiadomienie. System sprawdzi też kolizje kursanta, instruktora i pojazdu.",
+      "Podgląd zmiany terminu i instruktora"
+    ],
+    "faq": [
+      [
+        "Czy mogę planować jazdy bez generatora?",
+        "Tak. Dodaj jedną lekcję albo serię, np. we wtorki i piątki przez cztery tygodnie. Przed zapisem zobaczysz konflikty. Później możesz zmienić pojedynczy termin lub kolejne zajęcia."
+      ],
+      [
+        "Jak rozdzielić jazdy między samochody?",
+        "W filtrach włącz dostępność pojazdów i grupowanie według pojazdu. Zobaczysz w osobnych kolumnach jazdy i wolne godziny każdego auta."
+      ],
+      [
+        "Czy instruktorzy mogą sami umawiać jazdy?",
+        "Tak, zgodnie z uprawnieniami szkoły. Instruktor wpisuje własne jazdy lub udostępnia wolne terminy. Biuro widzi zmiany w grafiku."
+      ],
+      [
+        "Czy można dodać jazdy do własnego kalendarza?",
+        "Kursant i instruktor mogą subskrybować swój plan w Kalendarzu Google lub Apple. Terminy zmieniają w Drive Planner. Odświeżenie zewnętrznego kalendarza może potrwać."
+      ]
+    ],
+    "related": [
+      "booking",
+      "fleet",
+      "messages"
+    ]
+  },
+  {
+    "key": "booking",
+    "slug": "rezerwacje-jazd-online",
+    "name": "Rezerwacje jazd",
+    "title": "Rezerwacje jazd online dla kursantów",
+    "description": "Udostępnij wolne terminy instruktorów. Kursanci sami rezerwują jazdy, potwierdzają przybycie i odwołują zajęcia zgodnie z zasadami Twojej szkoły.",
+    "eyebrow": "Zapisy na jazdy",
+    "shot": [
+      "terminarz",
+      "rezerwacja"
+    ],
+    "alt": "Wolne jazdy i szczegóły rezerwacji na telefonie kursanta",
+    "intro": "Zwolniła się godzina w środku dnia? Udostępnij termin w aplikacji. Kursanci sprawdzą, kto prowadzi jazdę i jakim autem, a biuro zobaczy rezerwację w grafiku.",
+    "heading": "Od wolnego okna do rezerwacji",
+    "steps": [
+      [
+        "Udostępnij godziny",
+        "Włącz tworzenie wolnych terminów w generatorze. Szkoła lub uprawniony instruktor może też ręcznie dodać pojedynczą jazdę lub serię bez przypisanego kursanta."
+      ],
+      [
+        "Pozwól wybrać termin",
+        "Kursant rezerwuje jazdę na telefonie. System sprawdza m.in. kolizje, przypisanie instruktora, limity godzin i wymagane wpłaty."
+      ],
+      [
+        "Zapytaj o przybycie",
+        "Włącz prośbę o potwierdzenie przybycia. W grafiku sprawdzisz, kto już odpowiedział i z kim warto się jeszcze skontaktować."
+      ]
+    ],
+    "example": [
+      "przybycie",
+      "Kursant zmienia plany",
+      "Ustal, z jakim wyprzedzeniem kursant może odwołać jazdę. Po odwołaniu jazdy indywidualnej termin może wrócić do zapisów od razu lub po zatwierdzeniu przez szkołę albo uprawnionego instruktora. System może powiadomić kursantów danego instruktora, którzy spełniają warunki rezerwacji. To pomaga szybciej uzupełnić lukę w grafiku.",
+      "Prośba o potwierdzenie przybycia przed lekcją"
+    ],
+    "faq": [
+      [
+        "Czy kursant może samodzielnie odwołać jazdę?",
+        "Tak, jeśli pozwalają na to ustawienia szkoły i czas pozostały do zajęć. Dla różnych kategorii i typów kursów możesz ustalić odmienne zasady."
+      ],
+      [
+        "Czy potwierdzenie przybycia zastępuje podpis w karcie?",
+        "To deklaracja przed zajęciami. Brak odpowiedzi nie usuwa rezerwacji. Po zmianie terminu kursant potwierdza przybycie ponownie. Podpisy w karcie dotyczą zajęć, które już się odbyły."
+      ],
+      [
+        "Co z miejscami na zajęciach grupowych?",
+        "Po wypisaniu się uczestnika zwalnia się jego miejsce. Pozostałe osoby zachowują swoje zapisy."
+      ]
+    ],
+    "related": [
+      "plan",
+      "billing",
+      "course"
+    ]
+  },
+  {
+    "key": "course",
+    "slug": "kursanci-i-szkolenia-osk",
+    "name": "Kursanci i szkolenia",
+    "title": "Zarządzanie kursantami i szkoleniami w OSK",
+    "description": "Prowadź kursy prawa jazdy, zapisy na teorię i zajęcia grupowe. Sprawdzaj historię jazd, etapy nauki, oceny umiejętności i wyniki egzaminów wewnętrznych.",
+    "eyebrow": "Od zapisu do egzaminu",
+    "shot": "kursanci",
+    "alt": "Lista kursantów i ich kursów w szkole jazdy",
+    "intro": "Kursant zmienia instruktora w połowie kursu. Nowy prowadzący może sprawdzić, ile godzin już się odbyło, co ćwiczono i które manewry wymagają powtórki.",
+    "heading": "Jak śledzić przebieg kursu?",
+    "steps": [
+      [
+        "Dobierz kurs",
+        "Wybierz kategorię, typ kursu i instruktorów. Zaznacz, czy kurs obejmuje teorię i pierwszą pomoc, jeśli kursant zaliczył je w innym ośrodku."
+      ],
+      [
+        "Zaplanuj zajęcia",
+        "Dodaj całą serię wykładów z listą uczestników. Włącz samodzielne zapisy. W grupie, która korzysta z jednego pojazdu na zmianę, wpisz każdemu inne godziny."
+      ],
+      [
+        "Sprawdź przygotowanie",
+        "Porównaj zrealizowane godziny z wymaganiami. Przy wpisywaniu wyniku egzaminu wewnętrznego sprawdzisz ostrzeżenia o brakach."
+      ]
+    ],
+    "example": [
+      "postep",
+      "Kolejna jazda z innym instruktorem",
+      "Wybierz etap nauki i zadanie, np. parkowanie prostopadłe. Instruktor ocenia wykonanie w skali 1-6 i dodaje komentarz dla zespołu. Kursant sprawdza na telefonie godziny i plan kolejnych zajęć.",
+      "Ocena umiejętności na etapie jazdy w ruchu miejskim"
+    ],
+    "faq": [
+      [
+        "Gdzie zapisać ustalenia z kursantem?",
+        "Notatka kursu trafia do kolejnych lekcji. Dla jednej jazdy możesz ją zmienić lub dodać osobną uwagę i wybrać, czy zobaczy ją instruktor, kursant czy tylko szkoła."
+      ],
+      [
+        "Czy da się zaplanować praktykę dopiero po teorii?",
+        "Tak. Dla kategorii i typu kursu włącz „Jazdy dopiero po teorii”. Generator uwzględni zaliczenie teorii. Szkoła może nadal dopisać jazdę ręcznie. Zaliczenie pierwszej pomocy jest niezależne."
+      ],
+      [
+        "Co się dzieje po przekroczeniu dziennego limitu jazd?",
+        "Limit zależy od kategorii i etapu kursu. System zatrzyma rezerwację kursanta i zapis przez biuro lub instruktora. Właściciel może zaakceptować ostrzeżenie."
+      ]
+    ],
+    "related": [
+      "ekk",
+      "booking",
+      "mobile"
+    ]
+  },
+  {
+    "key": "school",
+    "slug": "zarzadzanie-szkola-jazdy",
+    "name": "Zarządzanie OSK",
+    "title": "Zarządzanie szkołą jazdy i zespołem OSK",
+    "description": "Ustal obowiązki biura i instruktorów. Zarządzaj kontami, dostępem do danych kursantów, ustawieniami kursów i przypomnieniami o terminach dokumentów.",
+    "eyebrow": "Właściciel i pracownicy",
+    "shot": "biuro",
+    "alt": "Ustawienia szkoły z osobnymi uprawnieniami do podglądu i zmian",
+    "intro": "Biuro układa grafik, instruktor przyjmuje wpłatę, a właściciel ustala zasady. Każdy loguje się na własne konto i widzi funkcje dostępne dla swojej roli.",
+    "heading": "Podziel obowiązki w zespole",
+    "steps": [
+      [
+        "Dodaj instruktorów",
+        "Przypisz kategorie i pojazdy. Zdecyduj, czy instruktorzy mogą zmieniać jazdy i sprawdzać grafiki innych prowadzących."
+      ],
+      [
+        "Ustaw dostęp biura",
+        "Osobno przydziel dostęp do kursantów, grafiku, rozliczeń i dokumentacji. W ustawieniach szkoły możesz pozwolić na sam podgląd lub także na zmiany."
+      ],
+      [
+        "Zachowaj kontrolę",
+        "W panelu szkoły sprawdzaj statystyki, terminy ważności legitymacji instruktorów i dokumentów pojazdów. Konta oraz uprawnienia biura pozostają w rękach właściciela."
+      ]
+    ],
+    "example": [
+      "instruktorzy",
+      "Zapisy na kurs poza godzinami pracy biura",
+      "Możesz pozwolić instruktorom dodawać własnych kursantów, zapisywać ich na kurs i rejestrować wpłaty. Włączasz te uprawnienia oddzielnie. W historii wpłat widać, kto przyjął pieniądze.",
+      "Fragment ustawień dostępu instruktorów do kursantów i kursów"
+    ],
+    "faq": [
+      [
+        "Czy każdemu pracownikowi ustalam uprawnienia osobno?",
+        "Każdy ma własne konto. Właściciel ustala wspólny zakres uprawnień dla biura, a osobny dla instruktorów."
+      ],
+      [
+        "Czy biuro musi widzieć PESEL i PKK?",
+        "Właściciel może ograniczyć dostęp do danych identyfikacyjnych. Pracownik bez odpowiednich uprawnień nie pobierze plików karty z pełnymi danymi."
+      ],
+      [
+        "Czy można zachować obecne zasady pracy?",
+        "Tak. Skonfiguruj własne typy kursów, priorytety generatora, zasady odwoływania zajęć i progi wpłat. Część jazd możesz planować ręcznie, a część dać kursantom do wyboru."
+      ]
+    ],
+    "related": [
+      "fleet",
+      "messages",
+      "billing"
+    ]
+  },
+  {
+    "key": "fleet",
+    "slug": "zarzadzanie-flota-osk",
+    "name": "Flota pojazdów",
+    "title": "Zarządzanie flotą pojazdów w OSK",
+    "description": "Sprawdź dostępność aut w grafiku szkoły jazdy. Prowadź historię polis, przeglądów i kosztów oraz śledź terminy ważności dokumentów pojazdów.",
+    "eyebrow": "Pojazdy szkoły jazdy",
+    "shot": "flota",
+    "alt": "Grafik pogrupowany według pojazdów z wolnymi godzinami i jazdami",
+    "intro": "Dwóch instruktorów korzysta z jednego auta? Sprawdź, kiedy samochód jest wolny, kto może nim jeździć i kiedy trzeba zaplanować przegląd.",
+    "heading": "Od dodania auta do kolejnego badania",
+    "steps": [
+      [
+        "Uzupełnij dane auta",
+        "Zapisz model, numer rejestracyjny, rocznik i przebieg. Przypisz kategorie oraz instruktorów, którzy korzystają z pojazdu."
+      ],
+      [
+        "Prowadź historię dokumentów",
+        "Zapisuj daty i koszty ubezpieczeń, badań technicznych oraz przeglądów instalacji gazowej. Dane znajdziesz przy konkretnym pojeździe."
+      ],
+      [
+        "Sprawdź przypomnienia",
+        "Panel szkoły pokazuje zbliżające się terminy ważności dokumentów z 31-dniowym wyprzedzeniem. Możesz wcześniej zaplanować wizytę w serwisie."
+      ]
+    ],
+    "example": [
+      "filtry",
+      "Wolny instruktor potrzebuje samochodu",
+      "Włącz dostępność pojazdów i wybierz konkretne auto. Grafik wylicza wolne godziny z zaplanowanych jazd, także zajęć grupowych ze wspólnym samochodem. Odpada prowadzenie drugiego kalendarza dla floty.",
+      "Wybór pojazdu i sposobu grupowania zajęć w filtrach grafiku"
+    ],
+    "faq": [
+      [
+        "Czy muszę wpisywać dostępność każdego auta?",
+        "Wolne godziny wynikają z grafiku. Możesz wyświetlić je w tle planu instruktorów lub w osobnych kolumnach pojazdów."
+      ],
+      [
+        "Kto widzi dostępność samochodów?",
+        "Szkoła i biuro z dostępem do grafiku widzą całą flotę. Instruktor widzi dostępność przypisanych mu pojazdów. Kursant sprawdza pojazd przy swojej jeździe."
+      ]
+    ],
+    "related": [
+      "plan",
+      "school",
+      "booking"
+    ]
+  },
+  {
+    "key": "messages",
+    "slug": "komunikacja-i-powiadomienia-osk",
+    "name": "Komunikacja",
+    "title": "Komunikacja z kursantami i instruktorami",
+    "description": "Wybieraj odbiorców w panelu komunikacji OSK. Wysyłaj wiadomości e-mail i push, przypominaj o dostępności i automatycznie informuj o zmianach zajęć.",
+    "eyebrow": "Wiadomości i powiadomienia",
+    "shot": "komunikacja",
+    "alt": "Panel komunikacji z wyborem adresatów, treścią i kanałem wysyłki",
+    "intro": "Zmieniło się miejsce spotkania grupy na kursie kategorii B? Wybierz osoby, których dotyczy zmiana, i przekaż informację bez kopiowania adresów e-mail.",
+    "heading": "Jedna wiadomość do właściwych osób",
+    "steps": [
+      [
+        "Wybierz odbiorców",
+        "Zawęź listę kursantów według statusu, kategorii i typu kursu. Wyklucz osoby, których wiadomość nie dotyczy, albo wybierz instruktorów z listy."
+      ],
+      [
+        "Wybierz kanał",
+        "Napisz wiadomość i sprawdź listę adresatów. Wyślij e-mail, powiadomienie push na telefon lub skorzystaj z obu kanałów."
+      ],
+      [
+        "Wróć do historii",
+        "Gdy ktoś zapyta o szczegóły, sprawdź wcześniejsze wiadomości w panelu komunikacji. Biuro może wrócić do tej samej informacji."
+      ]
+    ],
+    "example": [
+      "powiadomienia",
+      "Przypomnienia przed każdą jazdą",
+      "W ustawieniach wybierz, o czym informować kursantów, instruktorów i biuro. Kursant może dostać przypomnienie dzień i godzinę przed jazdą, a przy zmianie lub odwołaniu zajęć otrzymać osobną wiadomość.",
+      "Ustawienia powiadomień e-mail i push według odbiorcy i zdarzenia"
+    ],
+    "faq": [
+      [
+        "Czy można przypomnieć o dostępności tylko osobom bez odpowiedzi?",
+        "Tak. Z grafiku wybranego tygodnia wyślij przypomnienie kursantom lub instruktorom, którzy jeszcze nie podali dostępności."
+      ],
+      [
+        "Czy każdy otrzyma powiadomienie push?",
+        "Potrzebne jest urządzenie obsługujące powiadomienia oraz zgoda odbiorcy. Możesz dodatkowo włączyć e-mail."
+      ],
+      [
+        "Czy muszę wysyłać każdą informację ręcznie?",
+        "W panelu komunikacji wysyłasz własne ogłoszenia. Powiadomienia o nowych lekcjach, zmianach i odwołaniach działają automatycznie według ustawień szkoły. Po ponownym udostępnieniu jazdy uprawnieni kursanci mogą też dostać e-mail lub powiadomienie push o wolnych terminach w danym tygodniu."
+      ]
+    ],
+    "related": [
+      "booking",
+      "mobile",
+      "school"
+    ]
+  },
+  {
+    "key": "billing",
+    "slug": "rozliczenia-i-platnosci-osk",
+    "name": "Płatności i raporty",
+    "title": "Rozliczenia kursantów i statystyki szkoły jazdy",
+    "seo": "Płatności, statystyki i raporty godzin w OSK",
+    "description": "Kontroluj wpłaty i zaległości kursantów. Filtruj statystyki według okresu, kursanta i instruktora. Pobierz raporty godzin pracy w PDF lub ZIP.",
+    "eyebrow": "Finanse i raporty",
+    "shot": "raty",
+    "alt": "Historia wpłat i pozostała kwota za kurs",
+    "intro": "Sprawdź, ile zostało do zapłaty, kto przyjął ostatnią ratę i ile godzin zrealizował zespół. Te same dane pomagają ułożyć kolejny tydzień i podsumować miesiąc.",
+    "heading": "Od pierwszej wpłaty do rozliczenia kursu",
+    "steps": [
+      [
+        "Odnotuj wpłatę",
+        "Zapisz datę, kwotę, sposób płatności i numer faktury lub paragonu. Historia pokazuje też, kto dodał wpłatę."
+      ],
+      [
+        "Ustal progi wpłat",
+        "Powiąż wymaganą kwotę z liczbą godzin. Generator pominie kursanta z zaległością, a przy ręcznym wpisywaniu jazdy zobaczysz ostrzeżenie."
+      ],
+      [
+        "Sprawdź saldo",
+        "Kursant widzi wpłaty i pozostałą kwotę na telefonie. W rozliczeniu znajdzie też naliczone opłaty za późne odwołania, jeśli szkoła je stosuje."
+      ]
+    ],
+    "example": [
+      "statystyki",
+      "Ile zajęć prowadziła szkoła w tym miesiącu?",
+      "Wybierz okres i sprawdź liczbę zajęć, godzin, instruktorów i kursantów. Przejdź do wyników konkretnego instruktora lub kursanta. Porównaj praktykę, teorię, pierwszą pomoc i jazdy uzupełniające.",
+      "Statystyki zajęć i godzin dla wybranego okresu"
+    ],
+    "faq": [
+      [
+        "Jak pobrać zestawienie pracy instruktorów?",
+        "W statystykach szkoły ustaw okres. Raport obejmuje pracę instruktora ze wszystkimi kursantami. Pobierz kartę pracy jednego instruktora w PDF lub zestaw raportów całej kadry w ZIP. Raport obejmuje też zaplanowane zajęcia."
+      ],
+      [
+        "Czy raport wylicza wynagrodzenie?",
+        "Raport zestawia zajęcia i godziny. Szkoła stosuje własne stawki przy obliczaniu wynagrodzenia."
+      ],
+      [
+        "Czy instruktor może odnotować wpłatę?",
+        "Tak, jeśli szkoła włączy to uprawnienie. Instruktor rejestruje przyjętą wpłatę przy kursie swojego kursanta."
+      ]
+    ],
+    "related": [
+      "school",
+      "course",
+      "booking"
+    ]
+  },
+  {
+    "key": "ekk",
+    "slug": "elektroniczna-karta-kursanta-i-dokumentacja",
+    "name": "Karta zajęć (EKK)",
+    "title": "Elektroniczna karta przeprowadzonych zajęć (EKK)",
+    "seo": "Elektroniczna karta kursanta (EKK) dla OSK",
+    "description": "Dokumentuj zajęcia, podpisy i egzaminy wewnętrzne. Sprawdź, jak kierownik OSK podpisuje kartę i jak przekazać kursantowi komplet dokumentów.",
+    "eyebrow": "Dokumentacja szkolenia",
+    "shot": "karta",
+    "alt": "Uzupełniona karta kursanta z podpisami po zajęciach",
+    "intro": "Elektroniczna Karta Kursanta (EKK) pokazuje przebieg szkolenia od pierwszej lekcji po egzamin wewnętrzny. W jednym miejscu sprawdzisz godziny zajęć, podpisy i wyniki egzaminów.",
+    "heading": "Od pierwszych zajęć do zamknięcia karty",
+    "steps": [
+      [
+        "Rozpocznij zajęcia",
+        "Instruktor otwiera zajęcia w grafiku. Przy wykładzie lub jeździe grupowej sprawdza też listę obecności. Na karcie kursanta powstaje wpis."
+      ],
+      [
+        "Zbierz podpisy",
+        "Po jeździe instruktor uzupełnia kilometry, kończy zajęcia i podpisuje wpis. Kursant potwierdza odbyte zajęcia w aplikacji. Biuro widzi brakujące podpisy."
+      ],
+      [
+        "Zamknij szkolenie",
+        "Sprawdź godziny teorii, pierwszej pomocy i praktyki oraz wyniki egzaminów wewnętrznych. Przy zakończeniu lub przerwaniu szkolenia podsumowanie trafia do książki ewidencji."
+      ]
+    ],
+    "example": [
+      "podpis",
+      "Jak przekazać kartę kursantowi?",
+      "Po zakończeniu szkolenia kierownik OSK pobiera plik karty i podpisuje go profilem zaufanym na gov.pl (opcja „Podpis ePUAP”) lub podpisem kwalifikowanym. Po wgraniu pliku Drive Planner sprawdza podpis. Szkoła wybiera „Pobierz pliki dla kursanta” i może przekazać mu podpisany XML, podgląd HTML oraz PDF w jednym archiwum ZIP.",
+      "Potwierdzenie pojedynczej jazdy przez instruktora"
+    ],
+    "faq": [
+      [
+        "Co jeśli kursant przerwie szkolenie?",
+        "Przy przerwanym szkoleniu Drive Planner wymaga podpisu kwalifikowanego kierownika OSK, aby przygotować pliki dla kursanta."
+      ],
+      [
+        "Czy można uzupełnić zaległe zajęcia?",
+        "Tak. Instruktor może potwierdzić wcześniejsze jazdy. Przy zaległych zajęciach grupowych i teoretycznych sprawdza obecność i podpisuje wpisy dla osób, które uczestniczyły w zajęciach."
+      ],
+      [
+        "Co z korektami po podpisaniu karty?",
+        "Historia wpisu pokazuje autora i zakres zmian, również tych wprowadzonych w grafiku. Po zmianie treści podpisanej karty kierownik ponownie pobiera i podpisuje aktualny plik."
+      ],
+      [
+        "Czy EKK można sprawdzić w czasie testów?",
+        "Przy zamawianiu konta testowego powiedz nam, że chcesz sprawdzić kartę zajęć i książkę ewidencji. Ustalimy z Tobą dostęp do dokumentacji."
+      ]
+    ],
+    "related": [
+      "registry",
+      "course",
+      "mobile"
+    ]
+  },
+  {
+    "key": "registry",
+    "slug": "elektroniczna-ksiazka-ewidencji-osk",
+    "name": "Książka ewidencji",
+    "title": "Elektroniczna książka ewidencji osób szkolonych",
+    "seo": "Książka ewidencji osób szkolonych w OSK",
+    "description": "Prowadź kilka książek ewidencji, kontynuuj numerację z papieru i dodawaj ręczne wpisy. Wyszukuj kursantów i drukuj wybrane pozycje w PDF.",
+    "eyebrow": "Ewidencja OSK",
+    "shot": "ewidencja",
+    "alt": "Książka ewidencji z pozycjami, datami szkoleń i liczbą godzin",
+    "intro": "Przechodzisz z papierowej książki w połowie roku? Zachowaj dotychczasową numerację, uzupełnij wcześniejsze pozycje i prowadź kolejne szkolenia razem z kartami zajęć.",
+    "heading": "Jak prowadzić ewidencję w szkole jazdy?",
+    "steps": [
+      [
+        "Wybierz książkę",
+        "Nadaj numer i datę założenia. Możesz prowadzić kilka książek, wskazać bieżącą i wrócić do poprzedniej z zachowaniem kolejności wpisów."
+      ],
+      [
+        "Dodaj pozycję",
+        "Przy wydaniu karty system przypisuje kolejną pozycję. Przy zamykaniu szkolenia uzupełnia podsumowanie godzin. W książce zapiszesz też numer zaświadczenia."
+      ],
+      [
+        "Przygotuj wydruk",
+        "Wyszukaj nazwisko, ustaw zakres pozycji lub zaznacz konkretne wiersze. Pobierz całą książkę, wyniki filtrowania lub wybrane wpisy jako PDF."
+      ]
+    ],
+    "example": [
+      "wpis",
+      "Brakujący wpis z papierowej książki",
+      "Wybierz „Dodaj wpis” i przepisz dane szkolenia bez tworzenia konta kursanta ani karty zajęć. Jeśli pozycja wymaga przeniesienia, przed zmianą sprawdzisz wpływ na numerację pozostałych wpisów.",
+      "Ręczne uzupełnianie ewidencji w wersji 3.5"
+    ],
+    "faq": [
+      [
+        "Czy można przenieść pozycję do innej książki?",
+        "Tak. Wskaż książkę docelową i miejsce wpisu. Podgląd pokaże, które pozycje zmienią numery. Zmiana danych podpisanej karty może wymagać ponownego podpisu kierownika."
+      ],
+      [
+        "Co z jazdami uzupełniającymi osób spoza szkoły?",
+        "Możesz włączyć dopisywanie do ewidencji jazd uzupełniających osób spoza systemu. Możesz też uzupełnić wcześniejsze zajęcia."
+      ],
+      [
+        "Czym różni się książka od karty zajęć?",
+        "Książka obejmuje osoby szkolone, numery pozycji i podsumowania szkoleń. Karta konkretnego kursanta zawiera poszczególne zajęcia, podpisy i wyniki egzaminów."
+      ]
+    ],
+    "related": [
+      "ekk",
+      "course",
+      "school"
+    ]
+  },
+  {
+    "key": "mobile",
+    "slug": "aplikacja-dla-instruktora-i-kursanta",
+    "name": "Aplikacja mobilna",
+    "title": "Aplikacja dla instruktora i kursanta",
+    "description": "Terminarz, rezerwacje i dostępność na telefonie. Poznaj aplikację dla instruktorów i kursantów po polsku, angielsku i ukraińsku.",
+    "eyebrow": "Drive Planner na telefonie",
+    "shot": [
+      "terminarz",
+      "podsumowanie"
+    ],
+    "alt": "Terminarz i podsumowanie kursu na telefonie kursanta",
+    "intro": "Gdy zmienia się godzina jazdy, instruktor i kursant widzą nowy termin na telefonie. Biuro pracuje na tym samym grafiku na komputerze lub tablecie.",
+    "heading": "Co można załatwić między jazdami?",
+    "steps": [
+      [
+        "Zaplanuj tydzień",
+        "Kursant i instruktor podają dostępność. W terminarzu przełączają się między listą a kalendarzem. Kursant może od razu zarezerwować wolną jazdę."
+      ],
+      [
+        "Sprawdź kolejne zajęcia",
+        "Instruktor widzi swój plan, dodaje terminy zgodnie z uprawnieniami i prowadzi dokumentację zajęć. Kursant może potwierdzić przybycie."
+      ],
+      [
+        "Podsumuj jazdę",
+        "Instruktor zapisuje ocenę i komentarz dla zespołu. Kursant potwierdza zajęcia na karcie i sprawdza godziny oraz rozliczenia w „Moich kursach”."
+      ]
+    ],
+    "example": [
+      "jezyk",
+      "Każdy wybiera swój język",
+      "Kursant może korzystać z wersji ukraińskiej, a instruktor z polskiej. Na ekranie logowania i w menu konta można też wybrać angielski. Ustawienie języka interfejsu nie zmienia widoku pozostałym osobom.",
+      "Wybór języka i opcja instalacji aplikacji"
+    ],
+    "faq": [
+      [
+        "Czy trzeba pobierać aplikację ze sklepu?",
+        "Drive Planner działa w przeglądarce. Na obsługiwanym telefonie lub komputerze można zainstalować aplikację jako PWA i uruchamiać ją z ikony."
+      ],
+      [
+        "Jak włączyć powiadomienia?",
+        "Zezwól na powiadomienia na swoim urządzeniu. Rodzaje wysyłanych przypomnień i kanały, w tym e-mail, zależą od ustawień szkoły."
+      ],
+      [
+        "Gdzie znajdę pomoc na telefonie?",
+        "Otwórz panel pomocy i wyszukaj samouczek lub wybierz instrukcję dla bieżącego ekranu. Możesz przerwać, wznowić i powtórzyć kolejne kroki."
+      ]
+    ],
+    "related": [
+      "booking",
+      "messages",
+      "ekk"
+    ]
+  }
+]

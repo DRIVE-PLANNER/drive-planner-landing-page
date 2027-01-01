@@ -1,0 +1,290 @@
+[
+  [
+    "plan",
+    "Grafik jazd",
+    [
+      [
+        "calendar",
+        "Automatyczny i ręczny grafik",
+        "Wpisz stałe jazdy i wygeneruj plan dla pozostałych kursantów. Ustaw priorytety instruktorów i typów kursów.",
+        "plan",
+        "Jak ułożyć tydzień?"
+      ],
+      [
+        "phone",
+        "Rezerwacje i odwołania",
+        "Kursanci sami rezerwują i odwołują jazdy. Powiadomienia o wolnych terminach pomagają szybciej uzupełnić luki w grafiku.",
+        "booking",
+        "Poznaj rezerwacje online"
+      ],
+      [
+        "clock",
+        "Zmiana terminu na grafiku",
+        "Przeciągnij jazdę na inną godzinę lub do innego instruktora. Zanim zapiszesz zmianę, sprawdź kolizje i listę powiadamianych osób.",
+        "@przesuwanie",
+        "Zobacz zmianę terminu"
+      ],
+      [
+        "time",
+        "Serie lekcji",
+        "Dodaj kilka jazd naraz. Ustal dni tygodnia, odstępy i datę końca. Gdy plan się zmieni, popraw jeden termin lub całą serię.",
+        "@seria",
+        "Zobacz planowanie serii"
+      ],
+      [
+        "users",
+        "Dostępność i nieobecności",
+        "Sprawdź, kiedy mogą jeździć kursanci i instruktorzy. Osobom bez odpowiedzi wyślij przypomnienie prosto z grafiku.",
+        "@dostepnosc",
+        "Zobacz dostępność"
+      ],
+      [
+        "car",
+        "Wolne auta i instruktorzy",
+        "Grupuj grafik według pojazdu lub instruktora. Łatwiej znajdziesz godzinę, w której dostępni są i prowadzący, i auto.",
+        "@filtry",
+        "Zobacz filtry grafiku"
+      ]
+    ]
+  ],
+  [
+    "course",
+    "Szkolenia",
+    [
+      [
+        "users",
+        "Kursanci i historia zajęć",
+        "Wyszukaj kursanta nawet bez polskich znaków. Sprawdź kursy, prowadzących, odbyte jazdy i godziny odwołane przez każdą ze stron.",
+        "course",
+        "Poznaj obsługę kursanta"
+      ],
+      [
+        "screen",
+        "Własne rodzaje kursów",
+        "Dopasuj nazwy i kategorie do oferty szkoły. Zaznacz, kto zaliczył teorię lub pierwszą pomoc w innym ośrodku.",
+        "@kursy",
+        "Zobacz typy kursów"
+      ],
+      [
+        "calendar",
+        "Teoria i pierwsza pomoc",
+        "Zapisz uczestników na cały cykl zajęć albo pozwól im zapisać się samodzielnie. Sprawdź, czy wykład nie koliduje z jazdą.",
+        "@teoria",
+        "Zobacz listę uczestników"
+      ],
+      [
+        "car",
+        "Jazdy grupowe",
+        "Ustal limit miejsc i otwórz zapisy. Gdy uczestnicy zmieniają się za kierownicą, przypisz każdemu jego godziny.",
+        "@grupa",
+        "Zobacz zajęcia grupowe"
+      ],
+      [
+        "monitor",
+        "Ocena umiejętności",
+        "Instruktor zaznacza opanowane manewry i dodaje uwagi dla zespołu. Kolejny prowadzący wie, co warto powtórzyć.",
+        "@postep",
+        "Zobacz ocenę postępów"
+      ],
+      [
+        "time",
+        "Etapy i limity godzin",
+        "Ustaw planowanie praktyki po teorii. Przy zapisie sprawdź dzienny limit jazd, a przed egzaminem wewnętrznym zobacz brakujące godziny.",
+        "course",
+        "Sprawdź zasady szkolenia"
+      ]
+    ]
+  ],
+  [
+    "school",
+    "Szkoła i flota",
+    [
+      [
+        "car",
+        "Zarządzanie flotą",
+        "Przypisz auta instruktorom i kategoriom. Zapisuj przebieg, polisy, badania techniczne i koszty przeglądów.",
+        "fleet",
+        "Poznaj obsługę floty"
+      ],
+      [
+        "users",
+        "Instruktorzy i uprawnienia",
+        "Zdecyduj, czy instruktorzy mogą dodawać własnych kursantów, zapisywać ich na kursy i przyjmować wpłaty.",
+        "@instruktorzy",
+        "Zobacz ustawienia instruktorów"
+      ],
+      [
+        "monitor",
+        "Konta pracowników biura",
+        "Daj pracownikom dostęp do potrzebnych funkcji. Oddziel podgląd od edycji i ogranicz dostęp do danych identyfikacyjnych.",
+        "school",
+        "Jak podzielić obowiązki?"
+      ],
+      [
+        "clock",
+        "Terminy dokumentów",
+        "W panelu szkoły sprawdzisz, kiedy kończy się ważność polisy, badania auta, przeglądu instalacji gazowej lub legitymacji instruktora.",
+        "fleet",
+        "Jak działają przypomnienia?"
+      ],
+      [
+        "screen",
+        "Ustawienia szkoły",
+        "Dostosuj zasady odwoływania jazd, progi wpłat i ustawienia generatora. Wybierz, które z nich może zmieniać biuro.",
+        "@biuro",
+        "Zobacz uprawnienia biura"
+      ],
+      [
+        "phone",
+        "Cztery role i trzy języki",
+        "Właściciel, biuro, instruktor i kursant pracują na tych samych danych w swoim zakresie. Każdy może wybrać polski, angielski lub ukraiński.",
+        "mobile",
+        "Poznaj aplikację na telefon"
+      ]
+    ]
+  ],
+  [
+    "messages",
+    "Komunikacja",
+    [
+      [
+        "monitor",
+        "Wiadomości zbiorcze",
+        "W panelu komunikacji przygotuj ogłoszenie i sprawdź adresatów. W historii znajdziesz treść wcześniejszych wiadomości.",
+        "messages",
+        "Jak działa komunikacja?"
+      ],
+      [
+        "users",
+        "Dobór odbiorców",
+        "Wybierz instruktorów z listy albo kursantów według statusu, kategorii i typu kursu. Pomiń osoby, których zmiana nie dotyczy.",
+        "@komunikacja",
+        "Zobacz panel komunikacji"
+      ],
+      [
+        "phone",
+        "Powiadomienia push i e-mail",
+        "Wybierz kanał dla każdego zdarzenia. Osobno ustaw informacje o nowych, przeniesionych i odwołanych zajęciach dla biura, instruktorów i kursantów.",
+        "@powiadomienia",
+        "Zobacz kanały powiadomień"
+      ],
+      [
+        "clock",
+        "Przypomnienia o jeździe",
+        "Włącz automatyczne przypomnienie dzień lub godzinę przed lekcją. Biuro nie musi codziennie obdzwaniać kursantów.",
+        "messages",
+        "Poznaj przypomnienia"
+      ],
+      [
+        "calendar",
+        "Potwierdzenie przybycia",
+        "Poproś o deklarację przed zajęciami. Sprawdź, kto potwierdził przybycie, a z kim warto jeszcze się skontaktować.",
+        "@przybycie",
+        "Zobacz widok kursanta"
+      ],
+      [
+        "screen",
+        "Notatki dla zespołu",
+        "Zapisz ustalenia przy kursie, lekcji lub w grafiku. Przy dodatkowej notatce do jazdy wybierz, kto ją przeczyta.",
+        "course",
+        "Jak przekazywać ustalenia?"
+      ]
+    ]
+  ],
+  [
+    "billing",
+    "Finanse i raporty",
+    [
+      [
+        "wallet",
+        "Płatności i rozliczenia",
+        "Zapisuj wpłaty z datą, metodą i numerem dokumentu. Od razu sprawdzisz, kto przyjął ratę i ile pozostało do zapłaty.",
+        "@raty",
+        "Zobacz historię wpłat"
+      ],
+      [
+        "clock",
+        "Progi wpłat i zaległości",
+        "Powiąż kolejne godziny kursu z ratami. Generator pominie osobę z zaległością, a przy ręcznym zapisie zobaczysz ostrzeżenie.",
+        "billing",
+        "Poznaj zasady rozliczeń"
+      ],
+      [
+        "calendar",
+        "Późne odwołania",
+        "Jeśli stosujesz kary umowne, w historii rozliczeń sprawdzisz kwotę i termin jazdy lub wykładu, którego dotyczy naliczenie.",
+        "@oplaty",
+        "Zobacz szczegóły opłat"
+      ],
+      [
+        "monitor",
+        "Statystyki szkoły",
+        "Porównaj liczbę zajęć i godzin w wybranym okresie. Sprawdź osobno praktykę, teorię, pierwszą pomoc i jazdy uzupełniające.",
+        "@statystyki",
+        "Zobacz statystyki"
+      ],
+      [
+        "users",
+        "Raporty godzin pracy",
+        "Pobierz kartę pracy instruktora w PDF lub raporty całego zespołu w jednym pliku ZIP. Zestawienie obejmuje też zaplanowane zajęcia.",
+        "@raport",
+        "Zobacz przykładowy raport"
+      ],
+      [
+        "phone",
+        "Saldo i godziny kursanta",
+        "Wybierz kursanta w statystykach i sprawdź zajęcia w danym okresie. Na telefonie kursant sam sprawdzi godziny kursu i swoje wpłaty.",
+        "@podsumowanie",
+        "Zobacz podsumowanie kursu"
+      ]
+    ]
+  ],
+  [
+    "docs",
+    "Dokumentacja",
+    [
+      [
+        "screen",
+        "Elektroniczna karta zajęć",
+        "Sprawdź godziny szkolenia, kilometry i podpisy przy każdym wpisie. Zobacz, czego brakuje do zamknięcia karty.",
+        "ekk",
+        "Jak działa EKK?"
+      ],
+      [
+        "users",
+        "Książka ewidencji",
+        "Wybierz bieżącą książkę i kontynuuj numerację z papieru. Wyszukaj potrzebne pozycje i przygotuj PDF.",
+        "registry",
+        "Poznaj ewidencję osób szkolonych"
+      ],
+      [
+        "phone",
+        "Podpisy po zajęciach",
+        "Instruktor rozpoczyna i kończy zajęcia, a kursant potwierdza ich odbycie. Oczekujące wpisy można znaleźć pod ikoną dzwonka.",
+        "@podpis",
+        "Zobacz potwierdzenie jazdy"
+      ],
+      [
+        "calendar",
+        "Uzupełnienia i korekty",
+        "Dodaj dawną pozycję do książki bez zakładania konta. W historii karty sprawdź też, kto i kiedy zmienił dane zajęć.",
+        "@wpis",
+        "Zobacz wpis ręczny"
+      ],
+      [
+        "time",
+        "Egzaminy wewnętrzne",
+        "Sprawdź przygotowanie kursanta i zapisz wynik teorii oraz praktyki. Na karcie znajdziesz je razem z przebiegiem szkolenia.",
+        "@ekk",
+        "Zobacz kartę kursanta"
+      ],
+      [
+        "monitor",
+        "Dokumenty dla kursanta",
+        "Po podpisaniu karty przez kierownika OSK i sprawdzeniu pliku pobierz podpisany XML, podgląd HTML i PDF w jednej paczce.",
+        "ekk",
+        "Jak przekazać dokumenty?"
+      ]
+    ]
+  ]
+]

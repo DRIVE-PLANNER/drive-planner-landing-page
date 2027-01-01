@@ -1,0 +1,44 @@
+<div class="sky price-page">
+    <section class="wrap block" id="CENNIK">
+      <div class="heading"><p class="over">Cennik Drive Planner</p><h1>Dopasuj abonament do swojej szkoły</h1><p>Wybierz liczbę aktywnych instruktorów i sprawdź koszt dla całego OSK.</p></div>
+      <div class="calc">
+        <div class="choose">
+          <label for="count">Liczba instruktorów</label>
+          <div class="stepper">
+            <button type="button" class="round" id="less" aria-label="Odejmij instruktora">−</button>
+            <output for="count" id="quantity">5</output>
+            <button type="button" class="round" id="more" aria-label="Dodaj instruktora">+</button>
+          </div>
+          <input type="range" min="1" max="15" value="5" id="count">
+          <div class="ticks" aria-hidden="true"><span>1 instruktor</span><span>15+ instruktorów</span></div>
+          <details class="rates" open>
+            <summary>Wszystkie progi cenowe</summary>
+            <table><thead><tr><th>Instruktorzy</th><th>Miesięcznie netto</th></tr></thead><tbody id="tiers">
+              <tr data-max="1" data-net="100"><td>1</td><td>100 zł</td></tr>
+              <tr data-max="6" data-net="200"><td>2-6</td><td>200 zł</td></tr>
+              <tr data-max="10" data-net="250"><td>7-10</td><td>250 zł</td></tr>
+              <tr data-max="14" data-net="300"><td>11-14</td><td>300 zł</td></tr>
+              <tr data-max="15"><td>15+</td><td>Indywidualnie</td></tr>
+            </tbody></table>
+          </details>
+        </div>
+        <div class="result">
+          <p class="over">Twój abonament</p>
+          <div aria-live="polite" aria-atomic="true" id="price">
+            <p><b id="net"></b> <span>netto / mies.</span></p>
+            <p id="gross"></p>
+          </div>
+          <dl id="bill">
+            <div><dt>Próg cenowy</dt><dd id="band"></dd></div>
+            <div><dt>VAT (23%) / mies.</dt><dd id="vat"></dd></div>
+            <div><dt>12 miesięcy netto</dt><dd id="yearNet"></dd></div>
+            <div><dt>12 miesięcy brutto</dt><dd id="yearGross"></dd></div>
+          </dl>
+          <p id="custom" hidden>Umów bezpłatną prezentację. Omówimy potrzeby Twojej szkoły i przygotujemy indywidualną ofertę.</p>
+          <button class="app-btn app-btn-primary" data-start="trial">Testuj za darmo przez 30 dni</button>
+          <button class="text-btn" data-start="demo">Umów prezentację <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p class="price-note">Chcesz prowadzić kartę zajęć i książkę ewidencji? Podczas prezentacji omówimy dostęp do dokumentacji w okresie testowym i po jego zakończeniu.</p>
+    </section>
+  </div>
